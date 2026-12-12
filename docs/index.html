@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Chewm Buds is an ear-worn prototype for sensing jaw motion and delivering bone-conduction audio and rhythmic haptic feedback. Explore the hardware, firmware and experiments.">
+  <meta name="theme-color" content="#e7e0f2">
+  <title>Chewm Buds</title>
+  <meta name="author" content="Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
+  <style>
+@font-face{font-family:"DM Sans";font-weight:400 700;font-style:normal;font-display:swap;src:url("assets/fonts/dm-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url("assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2")}
+body{margin:0}
+
+.cb{
+ --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+ --ease:cubic-bezier(.19,.8,.22,1);--soft:#5f5671;--ink:#2b223e;--line:#dcd5e7;--accent:#65478c;--muted:#ede7f7;
+ --measure:1160px;--pitch:clamp(74px,8.25vw,126px);--pad:clamp(24px,6vw,104px);
+ --paper:#fdfcfe;--panel:#f1ecf8;--tone:#6e5692;--bg-code:#2b233e;--bg-study:#eee8f5;
+ color-scheme:light;color:var(--ink);background:var(--paper);font:400 clamp(16px,1.34vw,18px)/1.62 var(--body);
+ -webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--accent);scrollbar-color:var(--tone) var(--panel);
+ font-synthesis:none
+}
+.cb *,.cb *::before,.cb *::after{box-sizing:border-box}
+.cb ::selection{background:#d7c5ff;color:#241344}
+.cb :where(p,figure,pre,h1,h2,h3){margin:0}
+.cb [hidden]{display:none!important}
+.cb :where(a,button,input,select,summary){color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;outline-offset:5px}
+.cb :where(input,select){accent-color:var(--accent)}
+.cb button{border:none;background:transparent;padding:0}
+.cb a{text-decoration:none}
+.cb :where(a,button,summary,select){transition:color .2s,background-color .2s,transform .24s var(--ease)}
+.cb :focus-visible{outline:3px solid var(--accent)}
+.cb :where(button,a):active{transform:scale(.98)}
+.cb :where(button,select):disabled{opacity:.68;cursor:default}
+.cb .go-content,.cb .sr-only{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+.cb .go-content:focus{clip-path:none;width:auto;height:auto;padding:.6rem;background:var(--ink);color:white;z-index:20;top:0;left:0}
+.cb :where(img,svg){display:block;max-width:100%}
+.cb .ico,.cb .signature{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
+.cb .ico{width:1.25em;height:1.25em}
+.cb .signature{width:39px;stroke-width:2.2}
+.cb p{max-width:64ch;text-wrap:pretty;letter-spacing:-.008em;color:var(--soft)}
+.cb p+p{margin-top:1.1em}
+.cb strong{font-weight:600;color:var(--ink)}
+.cb :where(h1,h2,h3){font-weight:500;line-height:1.06;text-wrap:balance;letter-spacing:-.04em}
+.cb h2{font-size:clamp(44px,4.9vw,72px);margin-bottom:.43em}
+.cb h3{font-size:clamp(22px,2.25vw,32px);letter-spacing:-.028em;line-height:1.15;margin-bottom:14px}
+.cb .shell{width:min(var(--measure),100% - 2 * var(--pad));margin-inline:auto}
+.cb :is(.section,.table-story){padding-block:var(--pitch)}
+.cb .mast,.cb .signed,.cb nav,.cb .film-link,.cb .line-link,.cb .credits a,.cb .credits>div,.cb .code-actions a,.cb .replay,.cb .try-link{display:flex;align-items:center;gap:.68em;width:fit-content;min-height:44px}
+.cb :is(.go-content,.mast,.line-link,.credits a,.code-actions,.replay,.try-link,.film-link){font-weight:550;font-size:15px;line-height:1.2}
+.cb .mast{width:min(1430px,100% - 2 * var(--pad));height:84px;justify-content:space-between;position:relative;z-index:2}
+.cb .signed{font-weight:650;gap:.52em;letter-spacing:-.025em;font-size:18px;white-space:nowrap}
+.cb nav{gap:clamp(16px,3.1vw,52px);position:absolute;left:50%;translate:-50% 0}
+.cb nav a{position:relative;line-height:44px}
+.cb nav a:after{content:"";position:absolute;bottom:6px;left:0;right:0;height:1.5px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .33s var(--ease)}
+.cb nav a:is(:hover,:focus-visible):after{scale:1 1}
+.cb .film-link span,.cb .zoom,.cb .try-link span{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:32px;height:32px;transition:background-color .2s,color .2s}
+.cb .play{width:15px;height:15px;fill:currentColor;stroke-width:1.7}
+.cb .film-link:hover span,.cb .try-link:hover span{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.cb :is(.credits a,.line-link,.code-actions a):hover{text-decoration:underline;text-underline-offset:5px}
+.cb :is(.table-story,.instrument,.study-inner,.data,.companion){display:grid;align-items:center;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(40px,7.1vw,115px)}
+.cb .table-story{padding-top:clamp(44px,6vw,88px)}
+.cb .table-story :is(.film-link,.line-link){margin-top:26px}
+.cb .table-story img{aspect-ratio:1.12;object-fit:cover;object-position:55% center}
+.cb .photo{display:block;position:relative;overflow:hidden;cursor:zoom-in;background:var(--panel)}
+.cb .picture img{width:100%;height:auto;transition:transform .7s var(--ease)}
+.cb .photo:hover img{transform:scale(1.025)}
+.cb .zoom{position:absolute;right:16px;bottom:16px;background:var(--paper);width:36px;height:36px;border:none;color:var(--ink);box-shadow:0 3px 10px #32205313}
+.cb .photo:hover .zoom{background:var(--accent);color:var(--paper)}
+.cb figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--soft)}
+.cb .hardware{border-top:1px solid var(--line)}
+.cb details[open] summary .plus{rotate:45deg}
+.cb .bench{margin:calc(var(--pitch)*.77) auto 0;display:grid;grid-template-columns:1fr 1.42fr 1.22fr;align-items:center;gap:7.2%;width:93%}
+.cb .bench>div{padding-bottom:32px}
+.cb .sample img{aspect-ratio:5/6;object-fit:cover}
+.cb .test img{aspect-ratio:1;object-fit:cover}
+.cb .demo{background:var(--panel)}
+.cb .instrument,.cb .data{grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr)}
+.cb .replay{margin-top:28px;gap:.6em;background:var(--ink);color:var(--paper);padding:12px 21px;border-radius:28px}
+.cb .replay:hover{background:var(--accent)}
+.cb .detector,.cb .viewer,.cb .source{min-width:0}
+.cb .rangehead,.cb .track,.cb .timeaxis,.cb .viewer-head,.cb .code-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cb .rangehead{font-size:16px;font-weight:600}
+.cb .rangehead output,.cb .viewer,.cb .ticks{font-variant-numeric:tabular-nums}
+.cb .rangehead output{font-size:clamp(25px,2.6vw,36px);line-height:1.15;letter-spacing:-.035em;color:var(--accent)}
+.cb .test-signal{margin:34px 0 25px;user-select:none;-webkit-user-select:none}
+.cb .test-signal svg{width:100%;height:clamp(110px,11vw,174px);overflow:visible}
+.cb .band{fill:var(--band,#dcd0f0);rx:6px}
+.cb .motion,.cb .trace{stroke:var(--accent);stroke-width:2.6;vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round}
+.cb .first,.cb .second,.cb .mark{fill:var(--accent)}
+.cb .ticks{height:20px;position:relative;color:var(--soft);font-size:13px;line-height:20px;margin-top:6px}
+.cb .ticks span{position:absolute;transform:translateX(-50%)}
+.cb .ticks span:first-child{left:4.54%}
+.cb .ticks span:nth-child(2){left:28.79%}
+.cb .ticks span:nth-child(3){left:72.73%}
+.cb .ticks span:last-child{right:0;transform:none}
+.cb input[type=range]{width:100%;height:30px;display:block;padding:0;margin:0;cursor:ew-resize;appearance:none;-webkit-appearance:none;background:transparent}
+.cb input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:6px}
+.cb input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:6px}
+.cb input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--accent);border:3px solid var(--paper);box-shadow:0 2px 6px #45296b38;border-radius:50%;margin-top:-9px}
+.cb input[type=range]::-moz-range-thumb{width:17px;height:17px;background:var(--accent);border:3px solid var(--paper);box-shadow:0 2px 6px #45296b38;border-radius:50%}
+.cb .outcome{border-top:1px solid var(--line);margin-top:24px;padding-top:22px;display:flex;align-items:center;gap:20px;min-height:105px}
+.cb .outcome :is(strong,span:not(.pulses)){display:block}
+.cb .outcome strong{font-size:19px;margin-bottom:3px}
+.cb .outcome div span,.cb .excerpt p{color:var(--soft);font-size:15px;line-height:1.55}
+.cb .pulses{display:flex;gap:6px;align-items:center;padding:0 6px;justify-content:center}
+.cb .pulses i{display:block;width:7px;height:31px;background:var(--accent);border-radius:8px;transition:height .25s}
+.cb .quiet .pulses i{height:7px;opacity:.55}
+.cb .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8%;align-items:center;margin-bottom:clamp(38px,4.4vw,72px)}
+.cb .section-head h2{margin-bottom:0}
+.cb .source{background:var(--bg-code);color:#faf8ff;overflow:hidden;padding:8px clamp(24px,4vw,68px) 0}
+.cb .choices{display:flex;gap:clamp(16px,3.4vw,58px);border-bottom:1px solid #ffffff30;overflow-x:auto;scrollbar-width:thin}
+.cb .choices button{color:#d2c7de;font-size:15px;font-weight:500;line-height:1.25;padding:19px 0;white-space:nowrap;border-bottom:2px solid transparent}
+.cb .choices button[aria-pressed=true],.cb .choices button:hover{color:#fff;border-color:#e2caf7}
+.cb .source :focus-visible{outline-color:#e3cefc;outline-offset:-4px}
+.cb .excerpt{padding-block:26px}
+.cb .excerpt strong{color:#d3c2e6;font-size:14px;line-height:1.3;font-weight:500}
+.cb .excerpt pre{font:400 clamp(13px,1.2vw,16px)/1.65 "SFMono-Regular",Consolas,"Liberation Mono",monospace;overflow:auto;margin:22px 0 18px;padding-bottom:10px;tab-size:2;white-space:pre}
+.cb .excerpt p{color:#ded7ea;max-width:78ch}
+.cb .key{color:#d7b1ff}
+.cb .lit{color:#fde1a1}
+.cb .code-actions{padding:12px 0;border-top:1px solid #ffffff30;gap:8px}
+.cb .code-actions button,.cb .code-actions a{min-height:44px}
+.cb .code-actions button{color:#e0c9ff}
+.cb .code-actions button:hover{color:#fff}
+.cb .data{border-top:1px solid var(--line)}
+.cb .viewer-head h3{margin:0;font-size:clamp(18px,1.65vw,28px)}
+.cb .viewer-head select{max-width:48%;appearance:auto;padding:10px 8px;background:var(--paper);border:1px solid var(--line);border-radius:6px;font-size:14px;height:44px}
+.cb [id$=-logSummary]{font-size:14px;line-height:1.35;display:flex;gap:4px 16px;flex-wrap:wrap;margin:18px 0 32px;color:var(--accent);font-weight:550}
+.cb .track,.cb .timeaxis{font-size:13px;color:var(--soft)}
+.cb .track b{font-weight:500;color:var(--ink);font-size:15px}
+.cb .graphs svg{width:100%;height:96px;margin:10px 0;overflow:visible}
+.cb .graphs .events{height:60px}
+.cb .graphs rect{fill:var(--tone)}
+.cb .trace{stroke-width:1.7}
+.cb .count{margin-top:26px}
+.cb .viewer figcaption{padding-top:14px;border-top:1px solid var(--line)}
+.cb .study{background:var(--bg-study)}
+.cb .study-inner{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.cb .credits{padding:60px 0;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.cb .credits h3{margin:0;font-size:26px}
+.cb .credits p{font-size:15px}
+.cb .credits a{white-space:nowrap}
+.cb .zoom-dialog{width:min(900px,91vw);padding:0;border:0;background:var(--paper);color:var(--ink);outline:none}
+.cb .zoom-dialog::backdrop{background:#221634c9}
+.cb .zoom-dialog button{position:absolute;right:14px;top:14px;display:grid;place-items:center;background:var(--paper);border-radius:50%;width:44px;height:44px}
+.cb .zoom-dialog img{max-height:73svh;max-width:100%;object-fit:contain;margin:auto}
+.cb .zoom-dialog p{font-size:15px;text-align:center;padding:14px 20px;margin:auto}
+@media(min-width:840px){
+ .cb .engineering h2 em,.cb .data h2 em,.cb .demo h2 em{display:block}
+}
+@media(max-width:1000px){
+ .cb{--pad:4.7vw}
+ .cb .mast{height:74px}
+ .cb .bench{width:100%;gap:4%}
+ .cb .credits{gap:18px}
+ .cb .credits p{font-size:14px}
+ .cb .credits h3{font-size:22px}
+ .cb .table-story,.cb .instrument,.cb .data,.cb .study-inner,.cb .companion{gap:5%}
+ .cb .table-story{grid-template-columns:1fr 1fr}
+}
+@media(max-width:810px){
+ .cb{--pad:6vw;--pitch:68px}
+ .cb .mast{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:10px;gap:0 14px}
+ .cb nav{grid-column:1/-1;grid-row:2;position:static;translate:none;width:100%;justify-content:space-between;gap:16px}
+ .cb .mast :where(nav,.film-link){font-size:14px}
+ .cb .mast .signed{font-size:17px}
+ .cb :is(.table-story,.instrument,.study-inner,.data,.section-head,.companion){grid-template-columns:minmax(0,1fr);gap:28px}
+ .cb h2{font-size:clamp(40px,7.5vw,56px);max-width:19ch}
+ .cb .table-story .picture{grid-row:2}
+ .cb .picture img{max-height:560px;object-fit:cover}
+ .cb .prototype img{object-fit:contain}
+ .cb .bench{grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+ .cb .bench>div{grid-area:1/1/2/3;padding-bottom:0}
+ .cb .bench img{aspect-ratio:1}
+ .cb .bench figure{align-self:start}
+ .cb figcaption{font-size:13px;margin-top:10px}
+ .cb .instruct{position:relative}
+ .cb .replay{margin-top:20px}
+ .cb .rangehead{font-size:15px}
+ .cb .data .viewer{margin-top:14px}
+ .cb .credits{flex-wrap:wrap;padding-block:44px}
+ .cb .credits p{order:3;width:100%}
+ .cb .section-head{margin-bottom:26px}
+ .cb .study .picture{width:min(100%,440px);margin-inline:auto}
+}
+@media(max-width:510px){
+ .cb{--pad:5.65vw;--pitch:58px}
+ .cb .mast{padding-top:7px}
+ .cb .mast nav{font-size:14px;gap:8px}
+ .cb .code-actions,.cb .credits a{font-size:14px}
+ .cb .zoom{width:30px;height:30px;right:10px;bottom:10px}
+ .cb .ticks,.cb .timeaxis{font-size:12px}
+ .cb .track b{font-size:14px}
+ .cb .choices{justify-content:space-between;gap:14px}
+ .cb .choices button{font-size:13px;padding-block:16px}
+ .cb .source{padding:0 5.65vw;margin-inline:calc(-1 * var(--pad))}
+ .cb .excerpt{padding-block:20px}
+ .cb .excerpt strong{font-size:12px}
+ .cb .excerpt p{font-size:14px}
+ .cb .code-actions a{gap:6px}
+ .cb .code-actions .ico{display:none}
+ .cb .outcome{gap:12px;padding-top:16px;margin-top:16px}
+ .cb .outcome div span{font-size:14px}
+ .cb .outcome strong{font-size:17px}
+ .cb .detector .ticks span:last-child{right:-6px}
+ .cb .picture.test img{aspect-ratio:1}
+ .cb .credits h3{font-size:20px}
+ .cb .credits .signature{width:28px}
+ .cb .credits>div{gap:7px}
+ .cb .signed .signature{width:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cb *,.cb *::after,.cb *::before{animation:none!important;transition:none!important}
+}
+
+
+
+.cb-a{--paper:#fdfcfc;--ink:#251d34;--soft:#574e64;--accent:#684c86;--tone:#9d83bb;--line:#d8cfdf;--band:#dacde9;--panel:#f1edf6;--bg-study:#ece7f2;--measure:1180px}
+.cb-a .sky{background:#e7e0f2;position:relative;isolation:isolate;overflow:hidden}
+.cb-a .sky:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 67% at 50% 44%,#f9f6fc 0%,#eee8f6b0 59%,transparent 100%)}
+.cb-a .mast{border-bottom:1px solid #bcb0cc86}
+.cb-a .signed .signature{color:var(--accent)}
+.cb-a .cover{width:min(1430px,100% - 2 * var(--pad));position:relative}
+.cb-a .exhibit{position:relative;height:clamp(434px,41.5vw,635px);isolation:isolate}
+.cb-a .orbits{position:absolute;left:52%;top:47%;transform:translate(-50%,-50%);width:64%;height:109%;overflow:visible;stroke:#bca9d0;stroke-width:.88;fill:none;opacity:var(--p-orbits,.76);z-index:-1}
+.cb-a h1{display:flex;justify-content:space-between;align-items:center;position:absolute;top:46%;transform:translateY(-50%);inset-inline:0;line-height:.99;font-weight:500;color:#2e2442;font-size:clamp(68px,7.24vw,6rem);pointer-events:none;letter-spacing:-.04em;z-index:1}
+.cb-a h1 span:first-child{width:31%;text-align:right}
+.cb-a h1 span:last-child{display:flex;align-items:flex-start;width:26%}
+.cb-a h1 .signature{width:.51em;stroke-width:2.3;color:#735591;margin:.065em 0 0 .11em}
+.cb-a .piece{position:absolute;left:52%;top:45.5%;translate:-50% -50%;display:grid;place-items:center;width:40%;height:93%}
+.cb-a .piece img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;grid-area:1/1/2/2}
+.cb-a .piece-main{scale:var(--p-object,1.02);rotate:-8deg;translate:-3% -1%;filter:drop-shadow(9px 22px 17px #65508026);animation:object-entry .85s var(--ease)}
+.cb-a .piece-fit{width:76%!important;height:auto!important;aspect-ratio:1;object-fit:cover!important;border-radius:50%}
+.cb-a .piece-wire{width:89%!important;filter:drop-shadow(5px 16px 14px #45325d21)}
+@keyframes object-entry{from{opacity:.56;transform:translateY(13px) rotate(6deg)}to{opacity:1;transform:none}}
+.cb-a .view-selector{position:absolute;bottom:0;left:52%;translate:-50% 0;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:550;color:#443455}
+.cb-a .view-selector button{border:1px solid #af9fbe;border-radius:50%;height:42px;width:42px;display:grid;place-items:center}
+.cb-a .view-selector button:hover{background:#ffffff8c;border-color:#836d9b;transform:translateX(2px)}
+.cb-a .view-selector button:first-child:hover{transform:translateX(-2px)}
+.cb-a .view-selector .ico{width:19px;height:19px}
+.cb-a .view-name{min-width:84px;text-align:center;white-space:nowrap}
+.cb-a .caption-a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 clamp(34px,3.8vw,70px);margin-top:-48px;min-height:110px;pointer-events:none}
+.cb-a .caption-a p{color:#423750;width:33%;max-width:414px;font-size:clamp(17px,1.56vw,23px);line-height:1.38;letter-spacing:-.019em;text-wrap:pretty}
+.cb-a .try-link{pointer-events:auto;font-size:16px;align-self:center;gap:16px}
+.cb-a .try-link span{width:44px;height:44px;background:#36284b;border-color:#36284b;color:#fff}
+.cb-a .try-link .ico{width:20px}
+.cb-a .try-link:hover span{background:#634e81;border-color:#634e81}
+.cb-a h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:1.095em;color:var(--accent);line-height:.95;letter-spacing:-.027em}
+.cb-a .photo,.cb-a .source,.cb-a .zoom-dialog{border-radius:14px}
+.cb-a .table-story{grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr)}
+.cb-a .table-story .picture{position:relative}
+.cb-a .table-story img{aspect-ratio:1.26}
+.cb-a .table-story .film-link{color:var(--accent)}
+.cb-a .study .photo{border-radius:50%}
+.cb-a .study .zoom{right:15%;bottom:15%}
+.cb-a .study .meal img{aspect-ratio:1}
+.cb-a .instruct .replay{background:none;padding:0;color:var(--accent);border-radius:0}
+.cb-a .instruct .replay .ico{width:34px;height:34px;border:1px solid currentColor;padding:7px;border-radius:50%}
+.cb-a .instruct .replay:hover{color:var(--ink)}
+@media(max-width:1100px){
+ .cb-a .exhibit{height:44vw;min-height:380px}
+ .cb-a .caption-a p{font-size:17px}
+ .cb-a .view-selector{gap:6px}
+ .cb-a .try-link{gap:10px;font-size:15px}
+ .cb-a .caption-a{margin-top:-58px}
+ .cb-a .table-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:810px){
+ .cb-a .mast{border:0}
+ .cb-a nav{border-block:1px solid #bcb0cc86}
+ .cb-a .exhibit{height:clamp(420px,79vw,549px);padding-top:28px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+ .cb-a h1{display:block;position:static;transform:none;z-index:1;text-align:center;font-size:clamp(44px,11.7vw,80px);white-space:nowrap}
+ .cb-a h1 span:first-child,.cb-a h1 span:last-child{display:inline;width:auto}
+ .cb-a h1 .signature{display:inline-block;vertical-align:top}
+ .cb-a .piece{top:55%;left:50%;height:73%;width:79%;max-width:396px}
+ .cb-a .piece-fit{max-width:min(61vw,320px)}
+ .cb-a .piece-wire{max-width:min(66vw,320px)}
+ .cb-a .orbits{left:50%;top:55%;width:118%;max-width:647px;height:79%}
+ .cb-a .view-selector{left:50%;bottom:0;gap:9px}
+ .cb-a .caption-a{padding:26px 0 33px;margin:0;gap:20px}
+ .cb-a .caption-a p{width:55%}
+ .cb-a .table-story{display:flex;flex-direction:column;align-items:stretch}
+}
+@media(max-width:575px){
+ .cb-a .exhibit{height:clamp(356px,100vw,490px)}
+ .cb-a .piece{width:86%;height:72%;top:53.5%}
+ .cb-a .orbits{width:120%;top:54%}
+ .cb-a h1{font-size:clamp(43px,12.2vw,70px)}
+ .cb-a .caption-a{flex-direction:column;align-items:center;gap:16px;padding:22px 0 30px}
+ .cb-a .caption-a p{font-size:17px;line-height:1.41;width:98%;text-align:center;text-wrap:balance}
+ .cb-a .try-link span{height:34px;width:34px}
+ .cb-a .view-selector button{width:40px;height:40px}
+ .cb-a .source{border-radius:0}
+}
+
+
+
+/* The product cover also serves as the project byline. */
+.cb-a .mast nav{gap:clamp(14px,2.35vw,42px)}
+.cb-a .makers,.cb-a .name-pair,.cb-a .name-pair>span{display:flex;align-items:center;justify-content:center}
+.cb-a .makers{
+ --space:clamp(12px,1.86vw,28px);border-top:1px solid #bcb0cc86;gap:var(--space);
+ padding-block:20px;font-size:clamp(14px,1.18vw,17px);font-weight:450;line-height:1.35;
+ color:#493755;letter-spacing:-.01em
+}
+.cb-a .name-pair,.cb-a .name-pair>span{gap:var(--space)}
+.cb-a .name-pair>span{white-space:nowrap}
+.cb-a .name-pair>span+span::before,.cb-a .name-pair+.name-pair::before{
+ content:"";width:3px;height:3px;background:#957da9;border-radius:50%;flex:none
+}
+.cb-a .makers .ico{width:16px;height:16px;margin-left:-.4em;transition:translate .26s var(--ease)}
+.cb-a .makers:hover{color:var(--accent)}
+.cb-a .makers:hover .ico{translate:2px 2px}
+.cb-a .caption-a{padding-bottom:clamp(26px,2.9vw,46px);min-height:97px}
+.cb .photo.enlarge{display:block;width:100%;padding:0;background:transparent;text-align:left;line-height:inherit}
+.cb .photo.enlarge img{width:100%;height:auto}
+.cb .photo.enlarge:active{transform:none}
+.cb-a .prototype-head{margin-bottom:clamp(24px,3vw,50px)}
+.cb-a .prototype-head h2{max-width:10em}
+.cb-a .prototype-head h2 em{display:block}
+.cb .board-map{position:relative;isolation:isolate;aspect-ratio:1180/600;width:100%;container-type:inline-size}
+.cb .circuit{position:absolute;left:21.77966%;width:56.44068%;top:.5%}
+.cb .circuit .photo{border-radius:14px;background:#efefee}
+.cb .circuit img{aspect-ratio:740/658;object-fit:fill}
+.cb .circuit .photo:hover img,.cb .plot .photo:hover img,.cb .team-sketch .photo:hover img{transform:none}
+.cb .circuit .zoom{right:auto;left:14px;bottom:14px}
+.cb .wide-leaders,.cb .narrow-leaders{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}
+.cb .leader{color:#786393;opacity:.82;transition:color .2s,opacity .2s}
+.cb .leader path{fill:none;stroke:currentColor;stroke-width:1.15;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 1px 1px #ffffffd9)}
+.cb .leader circle{fill:currentColor;stroke:white;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.cb .leader .halo{stroke:none;opacity:0;transition:opacity .25s}
+.cb .leader.active{color:#552886;opacity:1}
+.cb .leader.active path{stroke-width:2}
+.cb .leader.active .halo{fill:#b694e4;opacity:.75}
+.cb .narrow-leaders,.cb .map-pins{display:none}
+.cb .part-list{display:contents}
+.cb .part-name{
+ position:absolute;top:var(--pos);translate:0 -50%;width:20.4%;min-height:66px;
+ display:flex;gap:clamp(10px,1.35cqw,18px);align-items:center;justify-content:flex-start;
+ text-align:left;line-height:1.27;color:var(--ink)
+}
+.cb .part-name.left{left:0;flex-direction:row-reverse;text-align:right;padding-right:1.15%}
+.cb .part-name.right{right:0;padding-left:1.15%}
+.cb .part-name img{width:clamp(34px,4.6cqw,58px);height:clamp(41px,5.3cqw,66px);flex:none;object-fit:contain;mix-blend-mode:multiply;transition:scale .3s var(--ease)}
+.cb .part-txt{display:grid;gap:4px;min-width:0}
+.cb .part-txt b{font-size:clamp(15px,1.65cqw,21px);font-weight:580;letter-spacing:-.026em}
+.cb .part-txt span{font-size:clamp(13px,1.32cqw,15px);color:var(--soft)}
+.cb .part-name:hover b{color:var(--accent)}
+.cb .part-name[aria-pressed=true] b{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.cb .part-name:is(:hover,[aria-pressed=true]) img{scale:1.08}
+.cb .part-id{display:none}
+.cb .board-note{font-size:14px;line-height:1.5;text-align:center;color:var(--soft);margin:15px 0 30px}
+.cb .part-readout{scroll-margin-block:16px;border-block:1px solid var(--line);padding:32px 0}
+.cb .signal-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:5%;align-items:start}
+.cb .signal-info h3{margin:0 0 7px;font-size:clamp(24px,2.1vw,30px);font-weight:550}
+.cb .signal-info .place,.cb .signal-info .signal-path{color:var(--accent);font-size:15px;line-height:1.45}
+.cb .signal-info p{font-size:clamp(16px,1.29vw,18px);max-width:76ch}
+.cb .signal-path{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:16px;font-weight:550}
+.cb .signal-path .ico{width:19px;height:18px;stroke-width:1.3}
+.cb .assembly+.bench{margin-top:calc(var(--pitch)*.64)}
+/* Experimental conditions, original result figures, and the reported analyses. */
+.cb .study{padding-block:0;background:var(--panel)}
+.cb .study-inner{padding-block:clamp(52px,6vw,94px);grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:7%;align-items:center}
+.cb .study-inner p{max-width:51ch}
+.cb .study-links{margin-top:17px;display:flex;flex-wrap:wrap;gap:0 clamp(15px,2.4vw,38px)}
+.cb .study-links a{min-height:44px;display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,3.7vw,16px);font-weight:550;color:var(--accent)}
+.cb .study-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.cb .study-links .ico{width:16px;height:16px}
+.cb .study-links a:hover .ico{translate:1px 1px}
+.cb .study-inner .meal{width:min(100%,352px);justify-self:center}
+.cb .study-inner .meal img{object-fit:cover}
+.cb .experiment{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);align-items:start;gap:clamp(36px,6.5vw,100px);padding-block:clamp(66px,7vw,105px);border-top:1px solid var(--line)}
+.cb .method h3{font-size:clamp(31px,3.12vw,45px);margin:0;letter-spacing:-.036em;text-wrap:balance}
+.cb .method p{font-size:clamp(16px,1.31vw,18px);line-height:1.56}
+.cb .method .factorial{margin-top:10px;color:var(--accent);font-size:15px;font-weight:550}
+.cb .factorial span{padding:0 5px}
+.cb .levels{margin:26px 0;border-top:1px solid #d4c9e0;font-size:16px;line-height:1.27}
+.cb .levels div{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #d4c9e0;padding-block:12px}
+.cb .levels dt{color:var(--accent);font-variant-numeric:tabular-nums;min-width:32px;font-weight:600}
+.cb .levels dd{margin:0}
+.cb .method .finding{color:var(--ink);font-weight:500;letter-spacing:-.017em}
+.cb .metrics{display:flex;align-items:stretch;gap:clamp(17px,2.35vw,40px);border-bottom:1px solid #c9b9d6}
+.cb .metrics button{min-height:48px;padding:0 0 4px;position:relative;font-weight:500;font-size:16px;white-space:nowrap;color:var(--soft)}
+.cb .metrics button::after{content:"";height:2px;position:absolute;bottom:-1px;left:0;right:0;background:currentColor;scale:0 1;transition:scale .22s var(--ease)}
+.cb .metrics button:hover,.cb .metrics button[aria-pressed=true]{color:#543277}
+.cb .metrics button:hover::after,.cb .metrics button[aria-pressed=true]::after{scale:1 1}
+.cb .metrics button[aria-pressed=true]{font-weight:600}
+.cb .plot{margin-top:22px}
+.cb .study .plot .photo{background:white;border-radius:14px;padding:12px}
+.cb .plot .zoom{right:10px;bottom:10px;box-shadow:0 2px 10px #42335b24;width:33px;height:33px}
+.cb .plot figcaption{font-size:clamp(15px,1.18vw,17px);line-height:1.56;color:var(--ink);margin-top:19px}
+.cb .anova{margin-top:12px}
+.cb .anova summary{display:flex;width:fit-content;align-items:center;gap:10px;list-style:none;color:var(--accent);min-height:44px;font-size:15px;font-weight:550}
+.cb .anova summary::-webkit-details-marker{display:none}
+.cb .anova summary .ico{width:17px;transition:rotate .24s var(--ease)}
+.cb .anova[open] summary .ico{rotate:45deg}
+.cb .anova table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.cb .anova :is(th,td){text-align:right;padding:10px 4px;border-bottom:1px solid #d4c9e0;font-weight:400;white-space:nowrap}
+.cb .anova tr th:first-child{text-align:left;white-space:normal;padding-left:0}
+.cb .anova thead th{font-weight:600}
+.cb .zoom-dialog.plot-zoom{width:min(1120px,94vw);background:white}
+.cb .zoom-dialog.plot-zoom img{max-height:79svh;max-width:100%}
+/* Members */
+.cb .members{padding-bottom:calc(var(--pitch)*.8)}
+.cb .members h2{margin-bottom:clamp(32px,4vw,62px)}
+.cb .portraits{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:clamp(32px,5.6vw,96px);align-items:stretch}
+.cb .portraits figure{display:flex;flex-direction:column;align-items:stretch}
+.cb .portraits .photo{flex:1;display:flex;align-items:center;justify-content:center}
+.cb .team-shot .photo{background:#e7dce8}
+.cb .team-shot .photo img{aspect-ratio:1702/1276;object-fit:cover}
+.cb .team-sketch .photo{border-radius:0;background:transparent}
+.cb .portraits .team-sketch img{width:96%}
+.cb .portraits figcaption{min-height:40px;max-width:none;line-height:1.5;text-wrap:pretty}
+.cb .team-sketch .zoom{box-shadow:none;border:1px solid var(--line)}
+.cb .credits{border-top:1px solid var(--line);padding:38px 0 50px}
+@media(max-width:1050px) and (min-width:811px){
+ .cb-a .mast nav{gap:clamp(14px,2vw,26px);position:static;translate:none}
+ .cb .experiment{gap:4.5%;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .cb .metrics{gap:16px}
+ .cb .metrics button{font-size:14px}
+ .cb .levels{margin-block:18px}
+ .cb .levels div{padding-block:10px}
+}
+@media(max-width:960px){
+ .cb .board-map{aspect-ratio:auto}
+ .cb .wide-leaders{display:none}
+ .cb .narrow-leaders{display:block}
+ .cb .map-pins{display:contents}
+ .cb .circuit{width:min(100%,502px);position:relative;inset:auto;margin:auto}
+ .cb .circuit .zoom{left:10px;right:auto;top:10px;bottom:auto}
+ .cb .part-pin{position:absolute;top:var(--py);translate:-50% -50%;min-width:42px;min-height:42px;border-radius:50%;font-size:14px;line-height:1;font-weight:600;display:grid;place-items:center;isolation:isolate;color:var(--ink)}
+ .cb .part-pin::before{content:"";position:absolute;z-index:-1;width:27px;height:27px;background:white;border-radius:50%;border:1px solid #8e79a9}
+ .cb .part-pin:is(:hover,[aria-pressed=true])::before{background:var(--accent);border-color:var(--accent)}
+ .cb .part-pin:is(:hover,[aria-pressed=true]){color:#fff}
+ .cb .part-pin.left{left:5.676%}
+ .cb .part-pin.right{left:94.324%}
+ .cb .part-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;margin-top:26px}
+ .cb .part-name{width:100%;position:static;translate:none;min-height:64px;border-bottom:1px solid var(--line)}
+ .cb .part-name.left,.cb .part-name.right{text-align:left;flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 0}
+ .cb .part-name img{order:1;width:32px;height:34px;margin-left:auto}
+ .cb .part-id{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;border:1px solid #ccbedb;color:var(--accent);font-size:13px;font-weight:550}
+ .cb .part-name:is(:hover,[aria-pressed=true]) .part-id{background:var(--accent);color:white;border-color:var(--accent)}
+ .cb .part-txt{gap:2px}
+ .cb .part-txt b{font-size:16px}
+ .cb .part-txt span{font-size:13px}
+ .cb .part-name:is(:hover,[aria-pressed=true]) b{text-decoration:none}
+ .cb .board-note{margin:20px 0}
+ .cb .signal-info{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:4%}
+}
+@media(max-width:810px){
+ .cb-a .mast nav{gap:10px}
+ .cb-a .caption-a{padding-block:22px 24px;min-height:0}
+ .cb-a .makers{padding-block:17px}
+ .cb-a .prototype-head h2 em{display:inline}
+ .cb .part-readout{padding:24px 0}
+ .cb .signal-info{grid-template-columns:minmax(0,1fr);gap:14px}
+ .cb .signal-info h3{font-size:24px;margin-bottom:1px}
+ .cb .signal-info .place,.cb .signal-info .signal-path{font-size:14px}
+ .cb .study-inner,.cb .experiment{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:56px}
+ .cb .study-inner .meal{width:min(80%,300px)}
+ .cb .levels{margin:21px 0}
+ .cb .levels div{padding-block:10px}
+ .cb .plot .photo .zoom{width:30px;height:30px;bottom:7px;right:7px}
+ .cb .members{padding-block:64px}
+ .cb .portraits{grid-template-columns:1fr;gap:36px}
+ .cb .portraits figcaption{min-height:0}
+ .cb .portraits .team-sketch img{width:83%;max-width:450px}
+ .cb .team-sketch .zoom{right:0;bottom:0}
+ .cb .credits{padding-block:28px 34px}
+}
+@media(max-width:610px){
+ .cb-a .makers{--space:9px;font-size:13px;gap:9px}
+ .cb-a .makers .ico{display:none}
+ .cb .part-list{column-gap:4.7%}
+ .cb .part-name img{display:none}
+ .cb .part-name.left,.cb .part-name.right{gap:7px}
+ .cb .part-id{width:21px;height:21px;font-size:12px}
+ .cb .part-txt b{font-size:clamp(13px,3.65vw,16px)}
+ .cb .part-txt span{font-size:12px}
+ .cb .part-readout p{font-size:16px}
+ .cb .metrics{gap:10px;justify-content:space-between}
+ .cb .metrics button{font-size:clamp(13px,3.8vw,15px)}
+ .cb .study .plot .photo{padding:7px;border-radius:10px}
+ .cb .anova table{font-size:13px}
+ .cb .zoom-dialog.plot-zoom{max-height:87svh;overflow:auto}
+ .cb .zoom-dialog.plot-zoom img{width:680px;max-width:none;max-height:none}
+ .cb .zoom-dialog.plot-zoom button{position:sticky;margin-left:auto;margin-bottom:-41px;right:8px;top:8px;opacity:.96;background:var(--panel)}
+ .cb .zoom-dialog.plot-zoom p{width:83vw;position:sticky;left:0}
+}
+@media(max-width:525px){
+ .cb .mast nav{font-size:clamp(12px,3.48vw,14px);gap:6px}
+ .cb-a .makers{display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:14px;padding-block:13px}
+ .cb-a .makers .name-pair{display:contents}
+ .cb-a .makers .name-pair::before,.cb-a .makers .name-pair>span::before{display:none}
+ .cb-a .makers .name-pair>span{padding:3px 0}
+ .cb-a .makers .name-pair>span:nth-child(2){border-left:1px solid #c7b9d8}
+ .cb .signal-path{gap:7px}
+ .cb .study-links a{gap:5px}
+ .cb .anova :is(th,td){padding:9px 3px}
+}
+@media(max-width:360px){
+ .cb .study-links{justify-content:space-between;gap:6px}
+ .cb .metrics button{font-size:12px}
+ .cb .metrics{gap:6px}
+ .cb .part-txt b{font-size:13px}
+ .cb .part-txt span{font-size:12px}
+ .cb .part-name.left,.cb .part-name.right{gap:5px}
+ .cb .part-list{column-gap:10px}
+ .cb .part-name{min-height:60px}
+}
+
+
+</style>
+</head><body id="top">
+<div class="chewm-project cb cb-a" data-edition="a">
+ <div class="sky"><a href="#a-content" class="go-content">Skip to project</a>
+<header class="mast shell"><a href="#top" class="signed"><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg>Chewm Buds</a>
+<nav aria-label="Project chapters"><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Members</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
+ <div class="cover shell" id="a-content" tabindex="-1">
+ <div class="exhibit">
+ <svg aria-hidden="true" viewBox="0 0 738 550" class="orbits"><ellipse cx="369" cy="275" rx="244" ry="155" transform="rotate(-26 369 275)" opacity="0.66"/><ellipse cx="369" cy="275" rx="258" ry="166" transform="rotate(-26 369 275)" opacity="0.6"/><ellipse cx="369" cy="275" rx="272" ry="177" transform="rotate(-26 369 275)" opacity="0.53"/><ellipse cx="369" cy="275" rx="286" ry="188" transform="rotate(-26 369 275)" opacity="0.47"/><ellipse cx="369" cy="275" rx="300" ry="199" transform="rotate(-26 369 275)" opacity="0.4"/><ellipse cx="369" cy="275" rx="314" ry="210" transform="rotate(-26 369 275)" opacity="0.34"/><ellipse cx="369" cy="275" rx="328" ry="221" transform="rotate(-26 369 275)" opacity="0.28"/></svg>
+ <h1><span>Chewm</span> <span>Buds<svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg></span></h1>
+ <div class="piece" aria-live="polite">
+   <img class="piece-main" fetchpriority="high" src="assets/pearl.webp" alt="Pearl and lavender render of the open ear hook">
+   <img class="piece-fit" hidden src="assets/wear.webp" alt="A wearer with the open ear hook in place">
+   <img class="piece-wire" hidden src="assets/wire.webp" alt="The wired ESP32 board, audio circuit and sensor">
+ </div>
+ <div class="view-selector"><button type="button" data-step="-1" aria-label="Previous view"><svg aria-hidden="true" class="ico back" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></svg></button>
+ <span class="view-name" role="status">Ear hook</span>
+ <button type="button" data-step="1" aria-label="Next view"><svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="caption-a"><p>An ear-worn prototype that senses chewing and responds with sound and touch.</p>
+ <a class="try-link" href="#a-demo">Try the rhythm demo <span><svg aria-hidden="true" class="ico down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg></span></a></div>
+ <a class="makers" href="#a-members" aria-label="Meet the team · Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
+ <span class="name-pair"><span>Meixi Chen</span><span>Guanrong Lian</span></span>
+ <span class="name-pair"><span>Yike Jin</span><span>Zhenchen Zhang</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg>
+</a>
+ </div></div>
+ <main class="chapters"><div class="table-story shell">
+  <figure class="picture wear"><a class="photo" href="assets/wear.webp" aria-label="Enlarge photograph · The open ear hook follows the ear and leaves the ear canal clear"><img loading="lazy" src="assets/wear.webp" alt="The open ear hook follows the ear and leaves the ear canal clear"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a></figure>
+  <div><h2>A quieter <em>meal.</em></h2><p>For some people recovering from anorexia, the sound of their own chewing can make it hard to stay at the table. We designed Chewm Buds to soften that sound while leaving the ear canal open for conversation.</p>
+  <p>The ear hook senses jaw movement. Bone conduction delivers a masking sound, and a small motor taps against the skin.</p><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch the project film</a></div></div><section id="a-hardware" class="hardware section shell">
+ <div class="section-head prototype-head"><h2>Inside the <em>prototype.</em></h2>
+ <p>We put the motion sensor, motor and transducer on the ear hook. Wires connect them to the ESP32 and audio boards, so we could tune the circuit without reprinting the shell.</p></div>
+ <div class="assembly" aria-label="Explore the wired prototype">
+ <div class="board-map">
+  <div class="circuit">
+   <button type="button" class="photo enlarge" aria-label="Enlarge · The wired ear hook, ESP32 and two external audio boards"><img loading="lazy" decoding="async" width="1100" height="978" src="assets/prototype.webp" alt="The wired ear hook, ESP32 and two external audio boards"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+   <svg aria-hidden="true" class="narrow-leaders" viewBox="0 0 740 658"><g class="leader" data-line="drv"><path d="M42 180H196Q214 180 231 196L469 416Q476 426 482 426"/><circle class="halo" cx="482.0" cy="426.0" r="10"/><circle cx="482.0" cy="426.0" r="5"/></g><g class="leader active" data-line="esp32"><path d="M42 342H56Q69 342 78 360L126 460L130 467"/><circle class="halo" cx="130.0" cy="467.0" r="10"/><circle cx="130.0" cy="467.0" r="5"/></g><g class="leader" data-line="imu"><path d="M42 585H335Q354 585 374 573L494 500"/><circle class="halo" cx="494.0" cy="500.0" r="10"/><circle cx="494.0" cy="500.0" r="5"/></g><g class="leader" data-line="pam"><path d="M698 91H534Q525 91 515 94L487 101"/><circle class="halo" cx="487.0" cy="101.0" r="10"/><circle cx="487.0" cy="101.0" r="5"/></g><g class="leader" data-line="pcm"><path d="M698 243H651Q632 243 620 251L556 289"/><circle class="halo" cx="556.0" cy="289.0" r="10"/><circle cx="556.0" cy="289.0" r="5"/></g><g class="leader" data-line="transducer"><path d="M698 414H674Q664 414 655 421L588 472"/><circle class="halo" cx="588.0" cy="472.0" r="10"/><circle cx="588.0" cy="472.0" r="5"/></g><g class="leader" data-line="lra"><path d="M698 577H636Q627 577 616 568L529 494"/><circle class="halo" cx="529.0" cy="494.0" r="10"/><circle cx="529.0" cy="494.0" r="5"/></g></svg>
+   <div class="map-pins"><button class="part-pin left" type="button" data-part="drv" aria-label="Locate DRV2605L · Haptic driver" aria-pressed="false" style="--py:27.356%">1</button><button class="part-pin left" type="button" data-part="esp32" aria-label="Locate ESP32 · Controller" aria-pressed="true" style="--py:51.976%">2</button><button class="part-pin left" type="button" data-part="imu" aria-label="Locate BNO085 · Motion sensor" aria-pressed="false" style="--py:88.906%">3</button><button class="part-pin right" type="button" data-part="pam" aria-label="Locate PAM8403 · Amplifier" aria-pressed="false" style="--py:13.830%">4</button><button class="part-pin right" type="button" data-part="pcm" aria-label="Locate PCM5102 · Audio converter" aria-pressed="false" style="--py:36.930%">5</button><button class="part-pin right" type="button" data-part="transducer" aria-label="Locate Bone conduction · Transducer" aria-pressed="false" style="--py:62.918%">6</button><button class="part-pin right" type="button" data-part="lra" aria-label="Locate 0832 LRA · Vibration motor" aria-pressed="false" style="--py:87.690%">7</button></div>
+  </div>
+  <svg aria-hidden="true" class="wide-leaders" viewBox="0 0 1180 600"><g class="leader" data-line="drv"><path d="M246 145H430Q445 145 456 156L669 369Q682 383.4 690.8 383.4"/><circle class="halo" cx="690.8" cy="386.4" r="10"/><circle cx="690.8" cy="386.4" r="5"/></g><g class="leader active" data-line="esp32"><path d="M246 320H308Q323 320 330 335L364 411Q369 424.3 374 424.3"/><circle class="halo" cx="374.0" cy="423.3" r="10"/><circle cx="374.0" cy="423.3" r="5"/></g><g class="leader" data-line="imu"><path d="M246 504H580Q605 504 620 497L701.6 450"/><circle class="halo" cx="701.6" cy="453.0" r="10"/><circle cx="701.6" cy="453.0" r="5"/></g><g class="leader" data-line="pam"><path d="M934 93H695.3"/><circle class="halo" cx="695.3" cy="93.9" r="10"/><circle cx="695.3" cy="93.9" r="5"/></g><g class="leader" data-line="pcm"><path d="M934 237H831Q815 237 802 244L757.4 263.1"/><circle class="halo" cx="757.4" cy="263.1" r="10"/><circle cx="757.4" cy="263.1" r="5"/></g><g class="leader" data-line="transducer"><path d="M934 389H888Q874 389 862 395L786.2 427.8"/><circle class="halo" cx="786.2" cy="427.8" r="10"/><circle cx="786.2" cy="427.8" r="5"/></g><g class="leader" data-line="lra"><path d="M934 528H862Q842 528 825 517L733.1 447.6"/><circle class="halo" cx="733.1" cy="447.6" r="10"/><circle cx="733.1" cy="447.6" r="5"/></g></svg>
+  <div class="part-list" role="group" aria-label="Select a component"><button type="button" class="part-name left" style="--pos:24.167%" data-part="drv" aria-controls="part-drv" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">1</span><img width="56" height="57" alt="" src="assets/part-drv.webp" loading="lazy">
+ <span class="part-txt"><b>DRV2605L</b><span>Haptic driver</span></span></button><button type="button" class="part-name left" style="--pos:53.333%" data-part="esp32" aria-controls="part-esp32" aria-pressed="true">
+ <span class="part-id" aria-hidden="true">2</span><img width="56" height="57" alt="" src="assets/part-esp32.webp" loading="lazy">
+ <span class="part-txt"><b>ESP32</b><span>Controller</span></span></button><button type="button" class="part-name left" style="--pos:84.000%" data-part="imu" aria-controls="part-imu" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">3</span><img width="56" height="57" alt="" src="assets/part-imu.webp" loading="lazy">
+ <span class="part-txt"><b>BNO085</b><span>Motion sensor</span></span></button><button type="button" class="part-name right" style="--pos:15.500%" data-part="pam" aria-controls="part-pam" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">4</span><img width="56" height="57" alt="" src="assets/part-pam.webp" loading="lazy">
+ <span class="part-txt"><b>PAM8403</b><span>Amplifier</span></span></button><button type="button" class="part-name right" style="--pos:39.500%" data-part="pcm" aria-controls="part-pcm" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">5</span><img width="56" height="57" alt="" src="assets/part-pcm.webp" loading="lazy">
+ <span class="part-txt"><b>PCM5102</b><span>Audio converter</span></span></button><button type="button" class="part-name right" style="--pos:64.833%" data-part="transducer" aria-controls="part-transducer" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">6</span><img width="56" height="57" alt="" src="assets/part-transducer.webp" loading="lazy">
+ <span class="part-txt"><b>Bone conduction</b><span>Transducer</span></span></button><button type="button" class="part-name right" style="--pos:88.000%" data-part="lra" aria-controls="part-lra" aria-pressed="false">
+ <span class="part-id" aria-hidden="true">7</span><img width="56" height="57" alt="" src="assets/part-lra.webp" loading="lazy">
+ <span class="part-txt"><b>0832 LRA</b><span>Vibration motor</span></span></button></div>
+ </div>
+ <div class="board-note">Select a component to see how it connects.</div>
+ <div class="part-readout" role="region" aria-live="polite" aria-label="Component details"><div class="signal-info" id="part-drv" hidden>
+ <div><h3>DRV2605L</h3><span class="place">Ear hook · haptic driver</span></div>
+ <div><p>The ESP32 sends a pattern over I²C. The DRV2605L supplies the waveform that starts and stops the vibration motor.</p><div class="signal-path"><span>ESP32</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>I²C</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>DRV2605L</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>0832 LRA</span></div></div></div><div class="signal-info" id="part-esp32">
+ <div><h3>ESP32</h3><span class="place">External board · controller</span></div>
+ <div><p>The ESP32-D0WD reads the motion sensor every 10 ms, checks pairs of peaks and schedules the taps. It also streams audio and sends timestamps to the recording service.</p><div class="signal-path"><span>BNO085</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>ESP32</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Audio, taps and logs</span></div></div></div><div class="signal-info" id="part-imu" hidden>
+ <div><h3>BNO085</h3><span class="place">Ear hook · motion sensor</span></div>
+ <div><p>This inertial sensor measures linear acceleration behind the ear. The firmware checks both the magnitude and the change between consecutive samples to find jaw movements.</p><div class="signal-path"><span>BNO085</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>I²C</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>ESP32</span></div></div></div><div class="signal-info" id="part-pam" hidden>
+ <div><h3>PAM8403</h3><span class="place">External board · amplifier</span></div>
+ <div><p>The amplifier takes the analog signal from the DAC and drives the bone-conduction transducer. The physical dial controls playback level.</p><div class="signal-path"><span>PCM5102</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>PAM8403</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Transducer</span></div></div></div><div class="signal-info" id="part-pcm" hidden>
+ <div><h3>PCM5102</h3><span class="place">External board · audio converter</span></div>
+ <div><p>The PCM5102 converts the ESP32’s digital audio stream into an analog signal. On this board, GPIO 25, 26 and 27 carry word select, bit clock and data.</p><div class="signal-path"><span>ESP32</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>I²S</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>PCM5102</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>PAM8403</span></div></div></div><div class="signal-info" id="part-transducer" hidden>
+ <div><h3>Bone-conduction transducer</h3><span class="place">Ear hook · transducer</span></div>
+ <div><p>The circular transducer rests just in front of the ear. It carries the masking sound through contact with the head, leaving the ear canal open for conversation.</p><div class="signal-path"><span>PAM8403</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Transducer</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Masking audio</span></div></div></div><div class="signal-info" id="part-lra" hidden>
+ <div><h3>0832 LRA</h3><span class="place">Ear hook · vibration motor</span></div>
+ <div><p>The linear resonant actuator rests against the skin behind the ear. It gives a light tap, two taps 140 ms apart or a stronger tap. We switched it off for control trials.</p><div class="signal-path"><span>DRV2605L</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>0832 LRA</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Skin contact</span></div></div></div></div>
+ </div>
+ <div class="bench">
+ <figure class="picture sample"><a class="photo" href="assets/sample.webp" aria-label="Enlarge photograph · A hand holding the two-tone 3D-printed ear hook"><img loading="lazy" src="assets/sample.webp" alt="A hand holding the two-tone 3D-printed ear hook"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a><figcaption>3D-printed fit model</figcaption></figure>
+ <div><h3>Testing the fit</h3><p>The printed shell let us check where the hook touched the skin. With the wired prototype in place, we monitored the motion signal on a laptop.</p></div>
+ <figure class="picture test"><a class="photo" href="assets/test.webp" aria-label="Enlarge photograph · A tester wearing the prototype while monitoring serial output on a laptop"><img loading="lazy" src="assets/test.webp" alt="A tester wearing the prototype while monitoring serial output on a laptop"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a><figcaption>Reading the live signal</figcaption></figure>
+ </div>
+ </section><section class="demo section" id="a-demo"><div class="shell instrument">
+ <div class="instruct"><h2>Two peaks, <em>two taps.</em></h2>
+ <p>The firmware looks for two peaks <strong>320 to 900 ms apart</strong> and filters out large movements. After a match, it waits 1.8 seconds before listening for the next pair.</p>
+ <p>Drag the second peak or use the slider. Both simulated peaks pass the motion thresholds.</p>
+ <button type="button" class="replay"><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg>Play this pattern</button></div>
+ <div class="detector wide" data-ui>
+        <div class="rangehead">
+          <label for="a-gap">Time between peaks</label>
+          <output for="a-gap" id="a-gapValue">560 ms</output>
+        </div>
+        <div class="test-signal" role="img" aria-label="Illustration of two motion peaks and the 320 to 900 millisecond timing window">
+          <svg viewBox="0 0 660 144" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="190" width="290" height="133" y="3" class="band"/>
+            <path id="a-motionPath" class="motion" d="M0 122H10L30 26L50 122H290L310 19L330 122H660"/>
+            <circle cx="30" cy="26" r="5" class="first"/>
+            <circle id="a-second" cx="310" cy="19" r="5" class="second"/>
+          </svg>
+          <div class="ticks"><span>0</span><span>320</span><span>900</span><span>1,200 ms</span></div>
+        </div>
+        <input aria-describedby="a-outcome" id="a-gap" type="range" min="100" max="1200" value="560" step="1" hidden>
+        <div class="outcome" id="a-outcome" role="status" aria-live="polite">
+          <span class="pulses" aria-hidden="true"><i></i><i></i></span>
+          <div><strong id="a-decision">Double tap</strong><span id="a-reason">The second peak falls inside the window. The motor pulses twice, 140 ms apart.</span></div>
+        </div>
+      </div></div></section><section class="engineering section shell" id="a-code">
+ <div class="section-head"><h2>Between <em>audio frames.</em></h2><p>Playback could keep the ESP32 busy while the jaw was moving. We decoded streamed audio on the computer and generated local audio in 128-frame blocks, leaving time to read the sensor between blocks.</p></div>
+ <div class="source wide" data-ui>
+        <div class="choices" role="group" aria-label="Choose a code excerpt" id="a-codeChoices" hidden>
+          <button type="button" aria-pressed="true">Detector</button>
+          <button type="button" aria-pressed="false">Audio</button>
+          <button type="button" aria-pressed="false">Logging</button>
+          <button type="button" aria-pressed="false">Server</button>
+          <button type="button" aria-pressed="false">Analysis</button>
+        </div>
+        <div class="excerpt" id="a-snippet0">
+          <strong>C++ · chew_feedback_main.ino · L1371–1376</strong>
+          <pre tabindex="0" aria-label="C++ excerpt"><code><span class="key">bool</span> crossedUp = (sample.mag &gt; CHEW_MAG_THRESHOLD &amp;&amp;
+                  sample.jerk &gt; CHEW_JERK_THRESHOLD &amp;&amp;
+                  (lastMag &lt;= CHEW_MAG_THRESHOLD ||
+                   sample.mag &gt;= lastMag + CHEW_MAG_RISE_DELTA));
+<span class="key">uint32_t</span> peakGap = now - lastChewPeakMs;
+<span class="key">bool</span> enoughGap = peakGap &gt;= CHEW_PEAK_MIN_GAP_MS;</code></pre>
+          <p>The firmware tests acceleration strength, change between samples and the rising edge. The next branch starts a fresh pair if the gap exceeds 900 ms.</p>
+        </div>
+        <div class="excerpt" id="a-snippet1">
+          <strong>C++ · chew_feedback_main.ino · L1046–1052</strong>
+          <pre tabindex="0" aria-label="C++ excerpt"><code><span class="key">void</span> hapticGap(uint16_t ms) {
+  <span class="key">uint32_t</span> endAt = millis() + ms;
+  <span class="key">while</span> ((int32_t)(millis() - endAt) &lt; <span class="lit">0</span>) {
+    serviceAudio();
+    delay(<span class="lit">2</span>);
+  }
+}</code></pre>
+          <p>The firmware services audio during the 140 ms gap between taps so playback can continue through a double pulse.</p>
+        </div>
+        <div class="excerpt" id="a-snippet2">
+          <strong>C++ · chew_feedback_main.ino · L419–425</strong>
+          <pre tabindex="0" aria-label="C++ excerpt"><code><span class="key">void</span> logExperimentChew(<span class="key">const</span> AccelSample &amp;sample) {
+  <span class="key">if</span> (!experimentActive) {
+    <span class="key">return</span>;
+  }
+  experimentChewCount++;
+  postExperimentJson(<span class="lit">"/experiment/chew"</span>, experimentSamplePayload(sample));
+}</code></pre>
+          <p>During recording, the firmware posts each detected event with its sensor values, elapsed time and audio and haptic settings.</p>
+        </div>
+        <div class="excerpt" id="a-snippet3">
+          <strong>Node.js · bgm_server.js · L259–264</strong>
+          <pre tabindex="0" aria-label="Node.js excerpt"><code>activeExperiment.chewCount += <span class="lit">1</span>;
+<span class="key">const</span> clientMs = Number(payload.clientMs || <span class="lit">0</span>);
+<span class="key">if</span> (activeExperiment.firstChewClientMs === null) {
+  activeExperiment.firstChewClientMs = clientMs;
+}
+activeExperiment.lastChewClientMs = clientMs;</code></pre>
+          <p>The service tracks the first and last timestamps on the ESP32 clock. This keeps network delivery time out of interval calculations.</p>
+        </div>
+        <div class="excerpt" id="a-snippet4">
+          <strong>Python · process_data.py · L136–145</strong>
+          <pre tabindex="0" aria-label="Python excerpt"><code><span class="key">for</span> i <span class="key">in</span> range(<span class="lit">1</span>, len(chew_times)):
+    start_t = chew_times[i-<span class="lit">1</span>]
+    end_t = chew_times[i]
+    duration = end_t - start_t
+    chew_intervals.append({
+        <span class="lit">"index"</span>: i,
+        <span class="lit">"start"</span>: start_t,
+        <span class="lit">"end"</span>: end_t,
+        <span class="lit">"duration"</span>: duration
+    })</code></pre>
+          <p>The analysis script sorts timestamps and calculates consecutive intervals in seconds. The dashboard uses these intervals to display changes in rhythm.</p>
+        </div>
+        <div class="code-actions">
+          <a download="chewm-buds-source.zip" href="chewm-buds-source.zip"><svg aria-hidden="true" class="ico download" viewBox="0 0 24 24"><path d="M5 16v3.5h14V16M12 3v12m-5-5 5 5 5-5"/></svg>Download source</a>
+          <button type="button" id="a-copy" hidden>Copy excerpt</button>
+          <span role="status" class="sr-only" id="a-copied"></span>
+        </div>
+      </div>
+ </section><section class="data section shell" id="a-logs"><div><h2>From motion <em>to data.</em></h2>
+ <p>For each detected event, the firmware sends a timestamp, motion readings and feedback settings to a Node.js service. A Python script uses the ESP32 timestamps to calculate the time between events, keeping network delays out of the results.</p></div>
+ <figure class="viewer wide" data-ui>
+        <div class="viewer-head">
+          <h3>Device recordings</h3>
+          <select id="a-runs" hidden aria-label="Select a test recording">
+            <option value="0">Recording A</option><option value="1">Recording B</option>
+            <option value="2">Recording C</option><option value="3">Recording D</option>
+          </select>
+        </div>
+        <div id="a-logSummary" role="status"><span>39 events</span><span>6.31 s mean gap</span><span>M2 audio</span><span>V1 light tap</span></div>
+        <div class="graphs" id="a-graph"><div class="track"><b>Acceleration</b><span>0–1.2 m/s²</span></div><svg role="img" aria-label="Mean acceleration magnitude by five-second interval" viewBox="0 0 680 92" preserveAspectRatio="none"><path class="trace" d="M6.81 84.07 L20.42 58.93 L34.04 50.67 L47.66 71.13 L61.27 68.6 L74.89 65.2 L88.51 58 L102.12 56.27 L115.74 54.53 L129.36 61.8 L142.97 69.6 L156.59 69.27 L170.2 76.07 L183.82 58.13 L197.44 76.4 L211.05 75.87 L224.67 82.13 L238.29 80.13 L251.9 76.6 L265.52 77.67 L279.13 79.47 L292.75 80.2 L306.37 77 L319.98 80.93 L333.6 80.4 L347.22 75.73 L360.83 69.27 L374.45 76.07 L388.07 79.13 L401.68 71.93 L415.3 77.33 L428.91 81.87 L442.53 82.73 L456.15 78.73 L469.76 79.6 L483.38 81.13 L497 79.93 L510.61 78 L524.23 82.73 L537.85 80.67 L551.46 81.93 L565.08 81.27 L578.69 65.13 L592.31 73.73 L605.93 78.4 L619.54 78.6 L633.16 74.87 L646.78 71.8 L660.39 68.13 L673.6 69.07"/><circle class="mark" cx="6.81" cy="84.07" r="3.6"><title>0–5 s · 0.029 m/s²</title></circle><circle class="mark" cx="20.42" cy="58.93" r="3.6"><title>5–10 s · 0.406 m/s²</title></circle><circle class="mark" cx="34.04" cy="50.67" r="3.6"><title>10–15 s · 0.530 m/s²</title></circle><circle class="mark" cx="47.66" cy="71.13" r="3.6"><title>15–20 s · 0.223 m/s²</title></circle><circle class="mark" cx="61.27" cy="68.6" r="3.6"><title>20–25 s · 0.261 m/s²</title></circle><circle class="mark" cx="74.89" cy="65.2" r="3.6"><title>25–30 s · 0.312 m/s²</title></circle><circle class="mark" cx="88.51" cy="58" r="3.6"><title>30–35 s · 0.420 m/s²</title></circle><circle class="mark" cx="102.12" cy="56.27" r="3.6"><title>35–40 s · 0.446 m/s²</title></circle><circle class="mark" cx="115.74" cy="54.53" r="3.6"><title>40–45 s · 0.472 m/s²</title></circle><circle class="mark" cx="129.36" cy="61.8" r="3.6"><title>45–50 s · 0.363 m/s²</title></circle><circle class="mark" cx="142.97" cy="69.6" r="3.6"><title>50–55 s · 0.246 m/s²</title></circle><circle class="mark" cx="156.59" cy="69.27" r="3.6"><title>55–60 s · 0.251 m/s²</title></circle><circle class="mark" cx="170.2" cy="76.07" r="3.6"><title>60–65 s · 0.149 m/s²</title></circle><circle class="mark" cx="183.82" cy="58.13" r="3.6"><title>65–70 s · 0.418 m/s²</title></circle><circle class="mark" cx="197.44" cy="76.4" r="3.6"><title>70–75 s · 0.144 m/s²</title></circle><circle class="mark" cx="211.05" cy="75.87" r="3.6"><title>75–80 s · 0.152 m/s²</title></circle><circle class="mark" cx="224.67" cy="82.13" r="3.6"><title>80–85 s · 0.058 m/s²</title></circle><circle class="mark" cx="238.29" cy="80.13" r="3.6"><title>85–90 s · 0.088 m/s²</title></circle><circle class="mark" cx="251.9" cy="76.6" r="3.6"><title>90–95 s · 0.141 m/s²</title></circle><circle class="mark" cx="265.52" cy="77.67" r="3.6"><title>95–100 s · 0.125 m/s²</title></circle><circle class="mark" cx="279.13" cy="79.47" r="3.6"><title>100–105 s · 0.098 m/s²</title></circle><circle class="mark" cx="292.75" cy="80.2" r="3.6"><title>105–110 s · 0.087 m/s²</title></circle><circle class="mark" cx="306.37" cy="77" r="3.6"><title>110–115 s · 0.135 m/s²</title></circle><circle class="mark" cx="319.98" cy="80.93" r="3.6"><title>115–120 s · 0.076 m/s²</title></circle><circle class="mark" cx="333.6" cy="80.4" r="3.6"><title>120–125 s · 0.084 m/s²</title></circle><circle class="mark" cx="347.22" cy="75.73" r="3.6"><title>125–130 s · 0.154 m/s²</title></circle><circle class="mark" cx="360.83" cy="69.27" r="3.6"><title>130–135 s · 0.251 m/s²</title></circle><circle class="mark" cx="374.45" cy="76.07" r="3.6"><title>135–140 s · 0.149 m/s²</title></circle><circle class="mark" cx="388.07" cy="79.13" r="3.6"><title>140–145 s · 0.103 m/s²</title></circle><circle class="mark" cx="401.68" cy="71.93" r="3.6"><title>145–150 s · 0.211 m/s²</title></circle><circle class="mark" cx="415.3" cy="77.33" r="3.6"><title>150–155 s · 0.130 m/s²</title></circle><circle class="mark" cx="428.91" cy="81.87" r="3.6"><title>155–160 s · 0.062 m/s²</title></circle><circle class="mark" cx="442.53" cy="82.73" r="3.6"><title>160–165 s · 0.049 m/s²</title></circle><circle class="mark" cx="456.15" cy="78.73" r="3.6"><title>165–170 s · 0.109 m/s²</title></circle><circle class="mark" cx="469.76" cy="79.6" r="3.6"><title>170–175 s · 0.096 m/s²</title></circle><circle class="mark" cx="483.38" cy="81.13" r="3.6"><title>175–180 s · 0.073 m/s²</title></circle><circle class="mark" cx="497" cy="79.93" r="3.6"><title>180–185 s · 0.091 m/s²</title></circle><circle class="mark" cx="510.61" cy="78" r="3.6"><title>185–190 s · 0.120 m/s²</title></circle><circle class="mark" cx="524.23" cy="82.73" r="3.6"><title>190–195 s · 0.049 m/s²</title></circle><circle class="mark" cx="537.85" cy="80.67" r="3.6"><title>195–200 s · 0.080 m/s²</title></circle><circle class="mark" cx="551.46" cy="81.93" r="3.6"><title>200–205 s · 0.061 m/s²</title></circle><circle class="mark" cx="565.08" cy="81.27" r="3.6"><title>205–210 s · 0.071 m/s²</title></circle><circle class="mark" cx="578.69" cy="65.13" r="3.6"><title>210–215 s · 0.313 m/s²</title></circle><circle class="mark" cx="592.31" cy="73.73" r="3.6"><title>215–220 s · 0.184 m/s²</title></circle><circle class="mark" cx="605.93" cy="78.4" r="3.6"><title>220–225 s · 0.114 m/s²</title></circle><circle class="mark" cx="619.54" cy="78.6" r="3.6"><title>225–230 s · 0.111 m/s²</title></circle><circle class="mark" cx="633.16" cy="74.87" r="3.6"><title>230–235 s · 0.167 m/s²</title></circle><circle class="mark" cx="646.78" cy="71.8" r="3.6"><title>235–240 s · 0.213 m/s²</title></circle><circle class="mark" cx="660.39" cy="68.13" r="3.6"><title>240–245 s · 0.268 m/s²</title></circle><circle class="mark" cx="673.6" cy="69.07" r="3.6"><title>245–249.7 s · 0.254 m/s²</title></circle></svg><div class="track count"><b>Events per window</b><span>0–2</span></div><svg role="img" aria-label="Event counts over the same recording" class="events" viewBox="0 0 680 54" preserveAspectRatio="none"><rect x="15.25" y="28" width="10.35" height="24" rx="2"><title>5–10 s · 1 event</title></rect><rect x="28.87" y="28" width="10.35" height="24" rx="2"><title>10–15 s · 1 event</title></rect><rect x="42.49" y="28" width="10.35" height="24" rx="2"><title>15–20 s · 1 event</title></rect><rect x="56.1" y="28" width="10.35" height="24" rx="2"><title>20–25 s · 1 event</title></rect><rect x="69.72" y="4" width="10.35" height="48" rx="2"><title>25–30 s · 2 events</title></rect><rect x="83.34" y="4" width="10.35" height="48" rx="2"><title>30–35 s · 2 events</title></rect><rect x="96.95" y="28" width="10.35" height="24" rx="2"><title>35–40 s · 1 event</title></rect><rect x="124.19" y="28" width="10.35" height="24" rx="2"><title>45–50 s · 1 event</title></rect><rect x="137.8" y="28" width="10.35" height="24" rx="2"><title>50–55 s · 1 event</title></rect><rect x="151.42" y="4" width="10.35" height="48" rx="2"><title>55–60 s · 2 events</title></rect><rect x="165.03" y="28" width="10.35" height="24" rx="2"><title>60–65 s · 1 event</title></rect><rect x="178.65" y="4" width="10.35" height="48" rx="2"><title>65–70 s · 2 events</title></rect><rect x="192.27" y="28" width="10.35" height="24" rx="2"><title>70–75 s · 1 event</title></rect><rect x="219.5" y="4" width="10.35" height="48" rx="2"><title>80–85 s · 2 events</title></rect><rect x="260.35" y="28" width="10.35" height="24" rx="2"><title>95–100 s · 1 event</title></rect><rect x="301.2" y="4" width="10.35" height="48" rx="2"><title>110–115 s · 2 events</title></rect><rect x="314.81" y="28" width="10.35" height="24" rx="2"><title>115–120 s · 1 event</title></rect><rect x="342.05" y="28" width="10.35" height="24" rx="2"><title>125–130 s · 1 event</title></rect><rect x="355.66" y="4" width="10.35" height="48" rx="2"><title>130–135 s · 2 events</title></rect><rect x="369.28" y="28" width="10.35" height="24" rx="2"><title>135–140 s · 1 event</title></rect><rect x="396.51" y="28" width="10.35" height="24" rx="2"><title>145–150 s · 1 event</title></rect><rect x="410.13" y="28" width="10.35" height="24" rx="2"><title>150–155 s · 1 event</title></rect><rect x="423.74" y="28" width="10.35" height="24" rx="2"><title>155–160 s · 1 event</title></rect><rect x="450.98" y="28" width="10.35" height="24" rx="2"><title>165–170 s · 1 event</title></rect><rect x="573.52" y="28" width="10.35" height="24" rx="2"><title>210–215 s · 1 event</title></rect><rect x="587.14" y="4" width="10.35" height="48" rx="2"><title>215–220 s · 2 events</title></rect><rect x="627.99" y="28" width="10.35" height="24" rx="2"><title>230–235 s · 1 event</title></rect><rect x="641.61" y="28" width="10.35" height="24" rx="2"><title>235–240 s · 1 event</title></rect><rect x="655.22" y="4" width="10.35" height="48" rx="2"><title>240–245 s · 2 events</title></rect><rect x="668.74" y="28" width="9.73" height="24" rx="2"><title>245–249.7 s · 1 event</title></rect></svg><div class="timeaxis"><span>0 s</span><span>124.8 s</span><span>249.7 s</span></div></div>
+        <figcaption>Four test recordings contain 85 detector events. Each point shows the mean magnitude of logged acceleration over five seconds. Bars count events in the same window.</figcaption>
+      </figure></section><section class="study section" id="a-study">
+ <div class="study-inner shell"><div><h2>At the <em>table.</em></h2>
+ <p>Ten healthy volunteers completed <strong>180 trials</strong>. Each person tried all 18 conditions across two within-subject experiments.</p>
+ <p>The ear hook recorded jaw motion during each trial. Afterwards, participants rated their experience on seven-point scales.</p>
+ <div class="study-links">
+  <a href="#a-masking">Sound masking <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
+  <a href="#a-haptics">Haptic feedback <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
+ </div>
+ </div><figure class="picture meal"><a class="photo" href="assets/meal.webp" aria-label="Enlarge photograph · A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><img loading="lazy" src="assets/meal.webp" alt="A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a></figure></div>
+ <article class="experiment shell" id="a-masking">
+ <div class="method"><h3>Sound masking</h3>
+ <p class="factorial">Experiment 1 <span>·</span> 100 trials</p>
+ <p>Does the best sound depend on the food? Each person tried all five masking settings with crunchy potato chips and again with soft banana.</p><dl class="levels"><div><dt>M0</dt><dd>No masking</dd></div><div><dt>M1</dt><dd>Broadband masking</dd></div><div><dt>M2</dt><dd>Low-frequency masking</dd></div><div><dt>M3</dt><dd>High-frequency masking</dd></div><div><dt>M4</dt><dd>Combined masking</dd></div></dl>
+ <p class="finding">Combined masking earned the highest average ratings for both foods, so we used it in the second experiment.</p></div>
+ <div class="results-view"><div class="metrics" role="group" aria-label="Experiment 1 outcomes"><button type="button" aria-pressed="true" aria-controls="plot-experience">Experience</button><button type="button" aria-pressed="false" aria-controls="plot-attention">Attention relief</button></div><div class="plots" aria-live="polite"><figure id="plot-experience" class="plot">
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Overall experience across five masking settings for chips and banana"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-experience.webp" alt="Overall experience across five masking settings for chips and banana"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>The combined setting scored highest for both foods. With chips, high-frequency masking came close. With banana, low-frequency masking scored higher than high-frequency masking.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Overall experience"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Food</th><td>1, 9</td><td>23.41</td><td>&lt; 0.001</td></tr><tr><th scope="row">Masking</th><td>4, 36</td><td>18.73</td><td>&lt; 0.001</td></tr><tr><th scope="row">Food × masking</th><td>4, 36</td><td>4.52</td><td>0.005</td></tr></tbody></table>
+    </details></figure><figure id="plot-attention" class="plot" hidden>
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Relief from chewing sounds across five masking settings for chips and banana"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-attention.webp" alt="Relief from chewing sounds across five masking settings for chips and banana"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>Participants found it easiest to shift attention away from chewing sounds with combined masking. The benefit of targeting just one frequency band depended on food texture.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Relief from chewing sounds"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Food</th><td>1, 9</td><td>15.87</td><td>0.003</td></tr><tr><th scope="row">Masking</th><td>4, 36</td><td>14.26</td><td>&lt; 0.001</td></tr><tr><th scope="row">Food × masking</th><td>4, 36</td><td>3.17</td><td>0.025</td></tr></tbody></table>
+    </details></figure></div></div></article>
+ <article class="experiment shell" id="a-haptics">
+ <div class="method"><h3>Haptic feedback</h3>
+ <p class="factorial">Experiment 2 <span>·</span> 80 trials</p>
+ <p>Can a tap make chewing more regular? This time everyone ate chips. We tested each tap pattern twice, once without masking (M0) and once with combined masking (M4).</p><dl class="levels"><div><dt>V0</dt><dd>No vibration</dd></div><div><dt>V1</dt><dd>Light single tap</dd></div><div><dt>V2</dt><dd>Double tap</dd></div><div><dt>V3</dt><dd>Strong single tap</dd></div></dl>
+ <p class="finding">With vibration, the time between chews varied less. Average chewing rate stayed similar across the four settings.</p></div>
+ <div class="results-view"><div class="metrics" role="group" aria-label="Experiment 2 outcomes"><button type="button" aria-pressed="true" aria-controls="plot-timing">Timing</button><button type="button" aria-pressed="false" aria-controls="plot-rate">Rate</button><button type="button" aria-pressed="false" aria-controls="plot-relaxation">Relaxation</button><button type="button" aria-pressed="false" aria-controls="plot-acceptance">Acceptance</button></div><div class="plots" aria-live="polite"><figure id="plot-timing" class="plot">
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Chewing interval standard deviation in seconds across four vibration settings, with and without combined masking"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-timing.webp" alt="Chewing interval standard deviation in seconds across four vibration settings, with and without combined masking"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>Lower values mean steadier timing. The double tap with combined masking had the lowest mean variability. The three active patterns produced similar results.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Chewing interval standard deviation in seconds"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Masking</th><td>1, 9</td><td>52.16</td><td>&lt; 0.001</td></tr><tr><th scope="row">Vibration</th><td>3, 27</td><td>5.27</td><td>0.006</td></tr><tr><th scope="row">Masking × vibration</th><td>3, 27</td><td>1.21</td><td>0.325</td></tr></tbody></table>
+    </details></figure><figure id="plot-rate" class="plot" hidden>
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Chewing events per minute across four vibration settings, with and without combined masking"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-rate.webp" alt="Chewing events per minute across four vibration settings, with and without combined masking"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>Participants chewed more frequently with combined masking. Changing the vibration pattern had no statistically significant effect on the average rate.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Chewing events per minute"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Masking</th><td>1, 9</td><td>45.83</td><td>&lt; 0.001</td></tr><tr><th scope="row">Vibration</th><td>3, 27</td><td>0.83</td><td>0.491</td></tr><tr><th scope="row">Masking × vibration</th><td>3, 27</td><td>1.49</td><td>0.240</td></tr></tbody></table>
+    </details></figure><figure id="plot-relaxation" class="plot" hidden>
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Self-reported relaxation while eating across four vibration settings, with and without combined masking"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-relaxation.webp" alt="Self-reported relaxation while eating across four vibration settings, with and without combined masking"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>Participants rated meals as more relaxing with combined masking. Ratings varied little across the four vibration settings.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Self-reported relaxation while eating"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Masking</th><td>1, 9</td><td>24.17</td><td>&lt; 0.001</td></tr><tr><th scope="row">Vibration</th><td>3, 27</td><td>1.61</td><td>0.211</td></tr><tr><th scope="row">Masking × vibration</th><td>3, 27</td><td>0.42</td><td>0.739</td></tr></tbody></table>
+    </details></figure><figure id="plot-acceptance" class="plot" hidden>
+    <button type="button" class="photo enlarge" aria-label="Enlarge · Device acceptance ratings across four vibration settings, with and without combined masking"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/plot-acceptance.webp" alt="Device acceptance ratings across four vibration settings, with and without combined masking"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+    <figcaption>Participants were more willing to use the device with combined masking. Ratings showed no significant difference across vibration settings.</figcaption>
+    <details class="anova"><summary>Repeated-measures ANOVA <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+     <table aria-label="Device acceptance ratings"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Masking</th><td>1, 9</td><td>38.42</td><td>&lt; 0.001</td></tr><tr><th scope="row">Vibration</th><td>3, 27</td><td>1.86</td><td>0.160</td></tr><tr><th scope="row">Masking × vibration</th><td>3, 27</td><td>0.60</td><td>0.624</td></tr></tbody></table>
+    </details></figure></div></div></article>
+</section>
+<section id="a-members" class="members shell section" aria-labelledby="member-head">
+ <h2 id="member-head">Team <em>members.</em></h2>
+ <div class="portraits">
+ <figure class="team-shot"><button type="button" class="photo enlarge" aria-label="Enlarge · The four Chewm Buds teammates in matching lavender shirts"><img loading="lazy" decoding="async" width="1440" height="1080" src="assets/team-photo.webp" alt="The four Chewm Buds teammates in matching lavender shirts"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+ <figcaption>From left to right, Yike Jin, Zhenchen Zhang, Guanrong Lian and Meixi Chen.</figcaption></figure>
+ <figure class="team-sketch"><button type="button" class="photo enlarge" aria-label="Enlarge · The four team members drawn in colored pencil by Guanrong Lian"><img loading="lazy" decoding="async" width="1340" height="677" src="assets/team-sketch.webp" alt="The four team members drawn in colored pencil by Guanrong Lian"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
+ <figcaption>Team sketch by Guanrong Lian</figcaption></figure>
+ </div></section>
+</main><footer class="shell footer"><div class="credits"><div><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg><h3>Chewm Buds</h3></div>
+ <p>Zhejiang University · Spring 2026</p>
+ <a href="#top">Back to top <svg aria-hidden="true" class="ico up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
+ <dialog class="zoom-dialog" aria-label="Enlarged image"><button type="button" aria-label="Close image" autofocus><svg aria-hidden="true" class="ico cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""><p></p></dialog>
+</div>
+<script>
+;(() => {
+const initialized=new WeakSet()
+function setup(root){
+ if(initialized.has(root))return
+ initialized.add(root)
+ const edition=root.dataset.edition
+'use strict'
+
+// Five-second aggregates. Each item corresponds to one test recording.
+const recordings = [{"duration":249.7,"eventCount":39,"meanGap":6.31,"audio":"M2","haptic":"V1","bins":[0,1,1,1,1,2,2,1,0,1,1,2,1,2,1,0,2,0,0,1,0,0,2,1,0,1,2,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,2,0,0,1,1,2,1],"amp":[0.029,0.406,0.53,0.223,0.261,0.312,0.42,0.446,0.472,0.363,0.246,0.251,0.149,0.418,0.144,0.152,0.058,0.088,0.141,0.125,0.098,0.087,0.135,0.076,0.084,0.154,0.251,0.149,0.103,0.211,0.13,0.062,0.049,0.109,0.096,0.073,0.091,0.12,0.049,0.08,0.061,0.071,0.313,0.184,0.114,0.111,0.167,0.213,0.268,0.254]},{"duration":83.2,"eventCount":10,"meanGap":8.6,"audio":"M3","haptic":"V3","bins":[1,0,1,0,1,1,1,0,0,0,0,0,2,1,1,1,0],"amp":[0.141,0.063,0.071,0.623,1.061,0.38,0.488,0.246,1.048,0.714,0.59,0.312,0.301,0.347,0.119,0.141,0.134]},{"duration":66.3,"eventCount":17,"meanGap":3.66,"audio":"M4","haptic":"V3","bins":[0,2,0,2,0,1,2,1,2,2,1,2,2,0],"amp":[0.239,0.226,0.135,0.279,0.113,0.186,0.274,0.332,0.191,0.54,0.275,0.407,0.277,0.049]},{"duration":60.6,"eventCount":19,"meanGap":3.0,"audio":"M3","haptic":"V3","bins":[1,1,1,2,2,2,2,2,2,2,1,1,0],"amp":[0.188,0.825,0.425,0.267,0.385,0.43,0.376,0.252,0.378,0.527,0.379,0.301,null]}]
+const MIN_GAP = 320, MAX_GAP = 900
+
+function summary(run) {
+  const items = [
+    run.eventCount + ' events', run.meanGap.toFixed(2) + ' s mean gap',
+    run.audio + ' audio', run.haptic + (run.haptic === 'V1' ? ' light tap' : ' strong tap')
+  ]
+  return items.map(txt => '<span>'+txt+'</span>').join('')
+}
+
+function graphs(run) {
+  const step = 5
+  const scale = 680 / run.duration
+  const cap = 1.2
+  const short = n => Number(n.toFixed(2))
+  const vertices = []
+  const dots = []
+  const bars = []
+  let link = false
+  run.bins.forEach((count, i) => {
+    const sec = i * step
+    const until = Math.min(run.duration, sec + step)
+    const x = short((sec+until)/2 * scale)
+    const barWidth = Math.min(24, (until-sec) * scale * .76)
+    if (count > 0) {
+      const height = count * 24
+      bars.push('<rect x="'+short(x-barWidth/2)+'" y="'+(52-height)+'" width="'+short(barWidth)+'" height="'+height+'" rx="2"><title>'+sec+'–'+until+' s · '+count+(count===1?' event':' events')+'</title></rect>')
+    }
+    const m = run.amp[i]
+    if (m == null) { link = false; return }
+    const y = short(86 - m/cap * 80)
+    vertices.push((link?'L':'M')+x+' '+y)
+    link = true
+    dots.push('<circle class="mark" cx="'+x+'" cy="'+y+'" r="3.6"><title>'+sec+'–'+until+' s · '+m.toFixed(3)+' m/s²</title></circle>')
+  })
+  return '<div class="track"><b>Acceleration</b><span>0–1.2 m/s²</span></div>'+
+    '<svg role="img" aria-label="Mean acceleration magnitude by five-second interval" viewBox="0 0 680 92" preserveAspectRatio="none"><path class="trace" d="'+vertices.join(' ')+'"/>'+dots.join('')+'</svg>'+
+    '<div class="track count"><b>Events per window</b><span>0–2</span></div>'+
+    '<svg role="img" aria-label="Event counts over the same recording" class="events" viewBox="0 0 680 54" preserveAspectRatio="none">'+bars.join('')+'</svg>'+
+    '<div class="timeaxis"><span>0 s</span><span>'+(run.duration/2).toFixed(1)+' s</span><span>'+run.duration.toFixed(1)+' s</span></div>'
+}
+
+const $ = selector => root.querySelector(selector.replace(/#([a-zA-Z])/g, '#'+edition+'-$1'))
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+const all=(name)=>Array.from(root.querySelectorAll(name.replace('#codeChoices','.choices')))
+const animate=(el,frames,duration,delay=0)=>{
+ if(!el || reducedMotion.matches) return
+ el.animate?.(frames,{duration,delay,easing:'cubic-bezier(.22,.75,.27,1)'})
+}
+const beat=(element,delay=0)=>{
+ animate(element,[{transform:'translateY(0)'},{transform:'translateY(-8px)',offset:.42},{transform:'translateY(0)'}],137,delay)
+}
+if(edition==='a'){
+ const views=all('.piece img'),names=['Ear hook','On the ear','Electronics']
+ let pos=0
+ const changeView=(d)=>{
+   pos=(pos+d+views.length)%views.length
+   views.forEach((img,num)=>img.hidden=num!==pos)
+   root.querySelector('.view-name').textContent=names[pos]
+   animate(root.querySelector('.piece'),[{opacity:.54,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'none'}],420)
+ }
+ all('[data-step]').forEach(b=>b.addEventListener('click',()=>changeView(Number(b.dataset.step))))
+ root.querySelector('.view-selector').addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();changeView(e.key==='ArrowRight'?1:-1)}
+ })
+}else {
+ const peek=$('.peek'),tap=$('.tap'),stage=$('.stage'),echo=all('.echoes i')
+ let state=false, timer=0
+ peek.addEventListener('click',()=>{
+   state=!state
+   peek.setAttribute('aria-pressed',String(state))
+   peek.querySelector('.scribble').textContent=state?'Ear hook':'Peek inside'
+   stage.querySelector('.piece-main').hidden=state
+   stage.querySelector('.piece-wire').hidden=!state
+   animate($('.device'),[{opacity:.48,transform:'scale(.84)'},{opacity:1,transform:'none'}],420)
+   beat($('.peek .mouse'))
+ })
+ tap.addEventListener('click',()=>{
+   clearTimeout(timer)
+   const tip=$('.preview-status')
+   tip.textContent='Two taps, 140 ms apart'
+   echo.forEach((el,i)=>animate(el,[{opacity:.8,transform:'scale(.6)'},{opacity:0,transform:'scale(1.45)'}],680,i*140))
+   beat($('.tap .mouse'))
+   beat($('.tap .mouse'),140)
+   animate($('.device'),[{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.2},{transform:'translateY(0)',offset:.48},{transform:'translateY(-6px)',offset:.69},{transform:'none'}],284)
+   timer=setTimeout(()=>tip.textContent='',2550)
+ })
+ const buttons=all('.app-switch button')
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   all('.phone img').forEach((img,j)=>img.hidden=i!==j)
+   animate($('.phone'),[{opacity:.55,transform:'translateX(7px)'},{opacity:1,transform:'none'}],225)
+   beat($('.app-art .mouse'))
+ }))
+}
+
+const dial = $('#gap')
+dial.hidden = false
+const chart = $('.test-signal')
+const mark = $('#second')
+function update() {
+  const gap = Number(dial.value)
+  const early = gap < MIN_GAP
+  const late = gap > MAX_GAP
+  const x = 30 + gap / 2
+  $('#gapValue').textContent = gap+' ms'
+  dial.setAttribute('aria-valuetext',gap+' milliseconds')
+  const path = 'M0 122 C18 122 18 26 30 26 S41 122 54 122 H'+(x-24)+' C'+(x-12)+' 122 '+(x-12)+' 19 '+x+' 19 S'+(x+11)+' 122 '+(x+24)+' 122 H660'
+  $('#motionPath').setAttribute('d',path)
+  mark.setAttribute('cx',x)
+  const text = early ? ['Too close', 'The detector ignores the second peak and keeps waiting for a match.']
+      : late ? ['Window reset', 'The gap exceeds 900 ms. This peak starts a new pair.']
+      : ['Double tap', 'The second peak falls inside the window. The motor pulses twice, 140 ms apart.']
+  $('#outcome').classList.toggle('quiet',early || late)
+  if ($('#decision').textContent !== text[0]) {
+    $('#decision').textContent = text[0]
+    $('#reason').textContent = text[1]
+    if (!early && !late && !reducedMotion.matches) {
+      all('.pulses i').forEach((el, i) => {
+        el.animate?.([{transform:'scaleY(.3)'},{transform:'scaleY(1.4)'},{transform:'scaleY(1)'}], {duration:190,delay:140*i})
+      })
+    }
+  }
+}
+dial.addEventListener('input', update)
+update()
+function drag(e) {
+  const r=chart.getBoundingClientRect()
+  dial.value=String(Math.round(((e.clientX-r.left)/r.width*660 - 30)*2))
+  update()
+}
+chart.style.cursor='ew-resize'
+chart.style.touchAction='pan-y'
+chart.addEventListener('pointerdown',e=>{
+  if (e.isPrimary && e.button===0) {
+    chart.setPointerCapture(e.pointerId)
+    drag(e)
+  }
+})
+chart.addEventListener('pointermove',e=>{
+  if (chart.hasPointerCapture(e.pointerId)) drag(e)
+})
+
+const play=$('.replay')
+const runPattern=()=>{
+ const gap=Number(dial.value)
+ const secs=gap+60
+ const matched=gap>=MIN_GAP&&gap<=MAX_GAP
+ if(reducedMotion.matches) {
+    const old=play.innerHTML
+    play.disabled=true
+    play.textContent=matched?'Two taps, 140 ms apart':'No tap'
+    setTimeout(()=>{play.innerHTML=old;play.disabled=false},1200)
+    return
+ }
+ chart.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
+ animate($('#motionPath'),[{clipPath:'inset(0 95.45% 0 0)'},{clipPath:'inset(0 '+((630-gap/2)/660*100)+'% 0 0)'}],gap)
+ const flash=[{r:'5px',opacity:.7},{r:'11px',opacity:1},{r:'5px',opacity:1}]
+ animate($('.first'),flash,200)
+ animate(mark,flash,200,gap)
+ if(matched) {
+   all('.pulses i').forEach((p,i)=>{
+     animate(p,[{transform:'scaleY(.3)'},{transform:'scaleY(1.6)'},{transform:'scaleY(1)'}],190,secs+i*140)
+     beat($('.buddy .mouse'),secs+i*140)
+   })
+ } else animate($('#decision'),[{opacity:.2},{opacity:1}],350,secs)
+}
+play.addEventListener('click',runPattern)
+dial.addEventListener('input',()=>chart.getAnimations?.({subtree:true}).forEach(a=>a.cancel()))
+const pickPart=(key)=>{
+ const buttons=all('.assembly [data-part]')
+ if(!buttons.some(button=>button.dataset.part===key))return
+ buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.part===key)))
+ all('.leader').forEach(line=>line.classList.toggle('active',line.dataset.line===key))
+ all('.signal-info').forEach(p=>{p.hidden=p.id!=='part-'+key})
+ const readout=root.querySelector('.part-readout')
+ const bounds=readout.getBoundingClientRect()
+ if(bounds.bottom>window.innerHeight || bounds.top<0){
+  readout.scrollIntoView?.({block:'nearest',behavior:reducedMotion.matches?'instant':'smooth'})
+ }
+}
+all('.assembly [data-part]').forEach(button=>button.addEventListener('click',()=>pickPart(button.dataset.part)))
+all('.results-view').forEach(view=>{
+ const options=[...view.querySelectorAll('.metrics button')]
+ const figures=[...view.querySelectorAll('.plot')]
+ const setMetric=(idx)=>{
+  const keepOpen=figures.some(f=>!f.hidden&&f.querySelector('details').open)
+  figures.forEach((f,i)=>{
+   f.hidden=i!==idx
+   if(i===idx)f.querySelector('details').open=keepOpen
+  })
+  options.forEach((o,j)=>o.setAttribute('aria-pressed',String(j===idx)))
+ }
+ options.forEach((b,i)=>{
+  b.addEventListener('click',()=>setMetric(i))
+  b.addEventListener('keydown',(e)=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+   e.preventDefault()
+   const n=options.length
+   const j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:n-1))%n
+   options[j].focus()
+   setMetric(j)
+  })
+ })
+})
+
+
+
+
+const list=$('#runs')
+list.hidden=false
+function changeRun() {
+  const selected = recordings[Number(list.value)]
+  $('#logSummary').innerHTML = summary(selected)
+  $('#graph').innerHTML = graphs(selected)
+}
+list.addEventListener('change', changeRun)
+changeRun()
+
+const excerpts=[...all('.excerpt')]
+const tabs=[...all('#codeChoices button')]
+const copy=$('#copy')
+let selected=0, reset
+function choose(i) {
+  selected=i
+  tabs.forEach((item, index) => item.setAttribute('aria-pressed', String(i === index)))
+  excerpts.forEach((item, index) => { item.hidden = index !== i })
+  copy.textContent='Copy excerpt'
+  $('#copied').textContent=''
+}
+tabs.forEach((item,i)=>item.addEventListener('click',() => choose(i)))
+choose(0)
+$('#codeChoices').hidden=false
+copy.hidden=false
+copy.addEventListener('click',async()=>{
+  const start=selected
+  const code=excerpts[start].querySelector('code')
+  let ok=false
+  try {
+    await navigator.clipboard.writeText(code.textContent)
+    ok=true
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(code)
+    const sel = getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    try { ok = document.execCommand('copy') } catch {}
+    if (ok) sel.removeAllRanges()
+  }
+  if (start!==selected) return
+  const msg=ok?'Copied':'Text selected'
+  copy.textContent=msg
+  $('#copied').textContent=msg
+  clearTimeout(reset)
+  reset=setTimeout(()=>{copy.textContent='Copy excerpt'},1800)
+})
+
+const box=$('dialog')
+if (typeof box.showModal==='function') {
+  all('.photo').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    const photo=a.querySelector('img')
+    box.classList.toggle('plot-zoom',Boolean(photo.closest('.plot')))
+    box.querySelector('img').src=photo.src
+    box.querySelector('img').alt=photo.alt
+    box.querySelector('p').textContent=photo.alt
+    box.showModal()
+    box.scrollTop=0
+    box.scrollLeft=0
+  }))
+  box.querySelector('button').addEventListener('click',()=>box.close())
+  box.addEventListener('click',e=>{if(e.target===box) box.close()})
+}
+
+
+}
+function mount(){document.querySelectorAll('.cb[data-edition]').forEach(setup)}
+mount()
+if (!document.querySelector('.cb[data-edition]')) {
+ const watch=new MutationObserver(()=>{if(document.querySelector('.cb[data-edition]')){mount();watch.disconnect()}})
+ watch.observe(document.body,{childList:true,subtree:true})
+}
+})()
+
+</script>
+<!--
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>

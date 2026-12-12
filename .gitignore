@@ -1,0 +1,21 @@
+# Local settings and generated data
+config.h
+.env
+.env.*
+server/bgm/
+**/.pcm_cache/
+**/experiment_logs/
+**/exp_*/
+**/summary.json
+**/chew_events.csv
+**/imu_samples.csv
+*.log
+*.pcm
+*.wav
+*.m4a
+*.mp3
+*_wave.png
+chew_analysis_dashboard.html
+__pycache__/
+*.pyc
+.DS_Store
