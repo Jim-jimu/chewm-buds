@@ -7,17 +7,23 @@
   <meta name="theme-color" content="#e4dcf0">
   <title>Chewm Buds</title>
   <meta name="author" content="Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 @font-face{font-family:"DM Sans";font-weight:400 700;font-style:normal;font-display:swap;src:url("assets/fonts/dm-sans-latin.woff2") format("woff2")}
-@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url("assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:normal;font-display:swap;src:url("assets/fonts/fraunces-latin-full-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-style:italic;font-display:swap;src:url("assets/fonts/fraunces-latin-full-italic.woff2") format("woff2")}
 body{margin:0}
 
 .cb{
- --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+ --body:"DM Sans",Arial,sans-serif;
+ --display:"Fraunces",Georgia,serif;
+ --display-axes:"opsz" 78,"SOFT" 55,"WONK" 1;
+ --leading:1.61;
  --ease:cubic-bezier(.19,.8,.22,1);--soft:#5f5671;--ink:#2b223e;--line:#dcd5e7;--accent:#65478c;--muted:#ede7f7;
  --measure:1160px;--pitch:clamp(74px,8.25vw,126px);--pad:clamp(24px,6vw,104px);
  --paper:#fdfcfe;--panel:#f1ecf8;--tone:#6e5692;--bg-code:#2b233e;--bg-study:#eee8f5;
- color-scheme:light;color:var(--ink);background:var(--paper);font:400 clamp(16px,1.34vw,18px)/1.62 var(--body);
+ color-scheme:light;color:var(--ink);background:var(--paper);font:410 clamp(16px,1.34vw,18px)/var(--leading) var(--body);
  -webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--accent);scrollbar-color:var(--tone) var(--panel);
  font-synthesis:none
 }
@@ -39,10 +45,11 @@ body{margin:0}
 .cb .ico,.cb .signature{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
 .cb .ico{width:1.25em;height:1.25em}
 .cb .signature{width:39px;stroke-width:2.2}
-.cb p{max-width:64ch;text-wrap:pretty;letter-spacing:-.008em;color:var(--soft)}
+.cb p{max-width:64ch;text-wrap:pretty;color:var(--soft)}
 .cb p+p{margin-top:1.1em}
 .cb strong{font-weight:600;color:var(--ink)}
-.cb :where(h1,h2,h3){font-weight:500;line-height:1.06;text-wrap:balance;letter-spacing:-.04em}
+.cb :where(h1,h2,h3){text-wrap:balance}
+.cb :where(h1,h2){font-family:var(--display);font-variation-settings:var(--display-axes);font-weight:490;line-height:1.06;letter-spacing:-.032em}
 .cb h2{font-size:clamp(44px,4.9vw,72px);margin-bottom:.43em}
 .cb h3{font-size:clamp(22px,2.25vw,32px);letter-spacing:-.028em;line-height:1.15;margin-bottom:14px}
 .cb .shell{width:min(var(--measure),100% - 2 * var(--pad));margin-inline:auto}
@@ -50,7 +57,7 @@ body{margin:0}
 .cb .mast,.cb .signed,.cb nav,.cb .film-link,.cb .line-link,.cb .credits a,.cb .credits>div,.cb .code-actions a,.cb .replay,.cb .try-link{display:flex;align-items:center;gap:.68em;width:fit-content;min-height:44px}
 .cb :is(.go-content,.mast,.line-link,.credits a,.code-actions,.replay,.try-link,.film-link){font-weight:550;font-size:15px;line-height:1.2}
 .cb .mast{width:min(1430px,100% - 2 * var(--pad));height:84px;justify-content:space-between;position:relative;z-index:2}
-.cb .signed{font-weight:650;gap:.52em;letter-spacing:-.025em;font-size:18px;white-space:nowrap}
+.cb .signed{font-family:var(--display);font-variation-settings:var(--display-axes);font-weight:535;gap:.52em;letter-spacing:-.026em;font-size:1.22rem;white-space:nowrap}
 .cb nav{gap:clamp(16px,3.1vw,52px);position:absolute;left:50%;translate:-50% 0}
 .cb nav a{position:relative;line-height:44px}
 .cb nav a:after{content:"";position:absolute;bottom:6px;left:0;right:0;height:1.5px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .33s var(--ease)}
@@ -165,7 +172,7 @@ body{margin:0}
  .cb .mast{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:10px;gap:0 14px}
  .cb nav{grid-column:1/-1;grid-row:2;position:static;translate:none;width:100%;justify-content:space-between;gap:16px}
  .cb .mast :where(nav,.film-link){font-size:14px}
- .cb .mast .signed{font-size:17px}
+ .cb .mast .signed{font-size:1.1rem}
  .cb :is(.table-story,.instrument,.study-inner,.data,.section-head,.companion){grid-template-columns:minmax(0,1fr);gap:28px}
  .cb h2{font-size:clamp(40px,7.5vw,56px);max-width:19ch}
  .cb .table-story .picture{grid-row:2}
@@ -225,7 +232,7 @@ body{margin:0}
 .cb-a .cover{width:min(1430px,100% - 2 * var(--pad));position:relative}
 .cb-a .exhibit{position:relative;height:clamp(434px,41.5vw,635px);isolation:isolate}
 .cb-a .orbits{position:absolute;left:52%;top:47%;transform:translate(-50%,-50%);width:64%;height:109%;overflow:visible;stroke:#bca9d0;stroke-width:.88;fill:none;opacity:var(--p-orbits,.76);z-index:-1}
-.cb-a h1{display:flex;justify-content:space-between;align-items:center;position:absolute;top:46%;transform:translateY(-50%);inset-inline:0;line-height:.99;font-weight:500;color:#2e2442;font-size:clamp(68px,7.24vw,6rem);pointer-events:none;letter-spacing:-.04em;z-index:1}
+.cb-a h1{display:flex;justify-content:space-between;align-items:center;position:absolute;top:46%;transform:translateY(-50%);inset-inline:0;line-height:1;font-weight:535;color:#2e2442;font-size:clamp(3.4rem,6.98vw,6rem);pointer-events:none;letter-spacing:-.035em;z-index:1}
 .cb-a h1 span:first-child{width:31%;text-align:right}
 .cb-a h1 span:last-child{display:flex;align-items:flex-start;width:26%}
 .cb-a h1 .signature{width:.51em;stroke-width:2.3;color:#735591;margin:.065em 0 0 .11em}
@@ -247,7 +254,7 @@ body{margin:0}
 .cb-a .try-link span{width:44px;height:44px;background:#36284b;border-color:#36284b;color:#fff}
 .cb-a .try-link .ico{width:20px}
 .cb-a .try-link:hover span{background:#634e81;border-color:#634e81}
-.cb-a h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:1.095em;color:var(--accent);line-height:.95;letter-spacing:-.027em}
+.cb-a h2 em{font-weight:450;font-style:italic;font-size:1.025em;color:var(--accent);line-height:.98;letter-spacing:-.025em}
 .cb-a .photo,.cb-a .source,.cb-a .zoom-dialog{border-radius:14px}
 .cb-a .table-story{grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr)}
 .cb-a .table-story .picture{position:relative}
@@ -533,10 +540,8 @@ body{margin:0}
 .renew :is(.wear,.test,.sample,.meal) .photo{border-radius:12px}
 .renew .photo:where(:not(.portraits .photo)) .zoom{height:32px;width:32px;box-shadow:none;right:14px;bottom:14px}
 .renew .circuit .zoom{left:14px;right:auto}
-.renew :is(.section-head,.instruct,.study-inner,.table-story) h2{letter-spacing:-.039em;line-height:1.03}
 .renew .table-story h2,.renew .study-inner h2{font-size:clamp(54px,5.6vw,86px);text-wrap:balance}
-.renew .table-story h2 em,.renew .study-inner h2 em,.renew .instruct h2 em{font-size:1.08em;letter-spacing:-.024em}
-.renew :is(.engineering,.prototype-head,.data) h2 em{font:inherit;color:inherit;letter-spacing:inherit}
+.renew :is(.engineering,.prototype-head,.data) h2 em{font:inherit;color:inherit;letter-spacing:inherit;font-variation-settings:inherit}
 .renew :is(.engineering,.prototype-head,.data) h2{font-size:clamp(39px,3.8vw,59px);line-height:1.06}
 .renew .prototype-head h2 em{display:inline}
 .renew .prototype-head h2{max-width:11.5em;text-wrap:balance}
@@ -601,7 +606,7 @@ body{margin:0}
  .renew .exhibit{height:clamp(344px,min(41.5vw,100svh - 261px),635px);min-height:0}
  .renew .caption-a{min-height:0;margin-top:-57px;padding-bottom:clamp(16px,2.4svh,28px)}
  .renew .caption-a p{width:32%}
- .renew h1{top:43.5%;font-weight:500;letter-spacing:-.04em}
+ .renew h1{top:43.5%}
  .renew .piece{top:44%;height:86%}
  .renew .piece-fit{max-height:95%}
  .renew .orbits{top:44%;height:105%;width:67%}
@@ -787,6 +792,147 @@ html:has(dialog[open]){overflow:hidden}
  .cb .team-roles{grid-template-columns:minmax(0,1fr);gap:21px;margin-top:25px}
  .cb .team-roles dd{margin-top:5px}
 }
+
+/* The mobile app gallery uses the project's original Chinese artboards. */
+.cb .bud-app{position:relative;isolation:isolate}
+.cb .bud-app::after{content:"";position:absolute;bottom:0;inset-inline:var(--pad);max-width:var(--measure);margin:auto;height:1px;background:var(--line)}
+.cb .app-spread{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:7%;align-items:center;padding-block:clamp(45px,7.4svh,96px)}
+.cb .app-intro{grid-column:2;grid-row:2}
+.cb .app-intro h2{font-size:clamp(44px,5.06vw,76px);line-height:1.06;margin-bottom:.34em}
+.cb .app-intro p{max-width:45ch}
+.cb .app-info{position:relative;grid-column:2;grid-row:3;margin-top:clamp(28px,4.7svh,55px);padding-top:clamp(20px,3.5svh,36px);border-top:1px solid var(--line);--app-gap:clamp(8px,.94vw,18px)}
+.cb .app-toolbar,.cb .app-fullbar,.cb .app-fullnav,.cb .app-zoom-action{display:flex;align-items:center}
+.cb .app-toolbar{position:absolute;top:clamp(20px,3.5svh,36px);right:0;gap:13px}
+.cb #app-counter{font-size:14px;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums;white-space:pre;line-height:1}
+.cb .gallery-key,.cb .app-zoom{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c7b8d8;border-radius:50%;background:var(--paper);color:var(--ink);transition:background-color .2s,color .2s,border-color .2s,scale .25s var(--ease)}
+.cb .gallery-key .ico{width:20px;height:20px}
+.cb .gallery-key:is(:hover,:focus-visible),.cb .app-open:is(:hover,:focus-visible) .app-zoom{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cb .screen-copy h3{min-height:44px;display:flex;align-items:center;margin:0 172px 12px 0;font-size:clamp(24px,2.25vw,33px)}
+.cb .screen-copy p{font-size:clamp(15px,1.25vw,17px);line-height:1.56;max-width:47ch}
+.cb .app-captions{display:grid}
+.cb .screen-copy{grid-area:1/1;min-width:0}
+.cb .app-captions .screen-copy[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.cb .app-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--app-gap);margin:clamp(24px,4.45svh,45px) 2px 3px}
+.cb .app-thumbs button{position:relative;border-radius:calc(.25em + .25vw);width:100%;aspect-ratio:390/844;line-height:1;background:#faf9fc;isolation:isolate;outline-offset:6px}
+.cb .app-thumbs button::before{content:"";position:absolute;inset:0;z-index:1;border:1px solid #4f41692e;border-radius:inherit}
+.cb .app-thumbs button::after{position:absolute;content:"";inset:-4px;border:1.7px solid transparent;border-radius:calc(.25em + .25vw + 4px);transition:border-color .16s}
+.cb .app-thumbs button[aria-pressed=true]::after{border-color:var(--accent)}
+.cb .app-thumbs button[aria-pressed=true]::before{border-color:transparent}
+.cb .app-thumbs button:hover{transform:translateY(-3px)}
+.cb .app-thumbs button:hover::before{border-color:#8971a8}
+.cb .app-stage{grid-row:1/5;grid-column:1;display:grid;place-items:center;position:relative;isolation:isolate;padding-block:5px;min-width:0}
+.cb .app-stage::before{content:"";position:absolute;inset:-8% -11%;z-index:-2;background:radial-gradient(ellipse closest-side,#e4d9f4 11%,#f5effb 69%,transparent 100%);pointer-events:none}
+.cb .app-orbit{width:113%;max-width:none;height:auto;position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:-1;color:#cbb9df;pointer-events:none}
+.cb .app-orbit ellipse:nth-child(2){opacity:.88}
+.cb .app-orbit ellipse:nth-child(3){opacity:.7}
+.cb .app-orbit ellipse:nth-child(4){opacity:.52}
+.cb .app-open{
+ --screen:clamp(234px,min(25vw,35.6svh),302px);
+ --rim:calc(var(--screen)*.024);
+ position:relative;width:calc(var(--screen) + 2 * var(--rim));padding:var(--rim);cursor:zoom-in;
+ border-radius:calc(var(--screen)*.115 + var(--rim));background:#2b2638;outline-offset:9px;
+ box-shadow:0 0 0 1px #9993a4,0 0 0 2.5px #edeaf4,0 0 0 3.5px #a7a1b3,0 22px 39px -8px #4c376238,0 6px 13px #4833581a
+}
+.cb .app-open::before,.cb .app-open::after{content:"";position:absolute;top:26%;width:3px;height:8%;border-radius:2px;background:#a6a0b6;left:-6px;box-shadow:0 calc(var(--screen)*.206) #a6a0b6}
+.cb .app-open::after{left:auto;right:-6px;top:31%;height:12%;box-shadow:none}
+.cb .app-glass,.cb .app-mini{position:relative;display:block;width:100%;aspect-ratio:390/844;overflow:hidden;background:#faf9fc;border-radius:calc(var(--screen)*.115)}
+.cb .app-mini{border-radius:inherit}
+.cb .app-glass img,.cb .app-mini img{display:block;position:absolute;width:100%;height:auto;max-width:none;top:0;left:0;user-select:none;pointer-events:none}
+.cb :is(.app-glass,.app-mini) .wide-export{width:110.25641%;left:-5.128205%}
+.cb :is(.app-glass,.app-mini) .long-export{width:82.58317%;left:8.7084%}
+.cb .app-zoom{position:absolute;bottom:0;left:calc(100% + clamp(18px,2.4vw,44px));border-color:var(--line)}
+.cb .app-zoom .ico{width:21px;height:21px}
+.cb .app-open,.cb .app-detail-view{touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.cb .app-lightbox{inset:0;margin:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:none;background:#211b30;color:#fff}
+.cb .app-lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.cb .app-lightbox::backdrop{background:#211b30}
+.cb .app-fullbar{padding:max(10px,env(safe-area-inset-top)) clamp(14px,4vw,62px) 10px;justify-content:space-between;gap:12px}
+.cb .app-fullname{display:flex;align-items:center;gap:1em;line-height:1.25;font-size:18px;letter-spacing:-.016em;font-weight:500}
+.cb .app-fullname span{font-size:14px;letter-spacing:0;color:#d5cce5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb .app-lightbox .gallery-key{background:transparent;border-color:#ffffff63;color:#fff;flex:none;outline-color:white}
+.cb .app-lightbox .gallery-key:is(:hover,:focus-visible){background:white;color:var(--ink)}
+.cb .app-panning{display:flex;overflow:auto;overscroll-behavior:contain;align-items:flex-start;min-height:0;scrollbar-color:#a698c0 #362f46}
+.cb .app-detail-view{display:block;position:relative;margin:auto;box-sizing:content-box;cursor:zoom-in;outline-color:#e4daf7;outline-offset:-4px;flex:none;width:min(97vw,calc((100dvh - 137px) * var(--photo-ratio)));max-width:520px}
+.cb .app-detail-view img{display:block;width:100%;height:auto;margin:auto;max-width:none;pointer-events:none;user-select:none}
+.cb .app-detail-view img.wide-export{clip-path:inset(0 4.65% var(--tail,1.42%))}
+.cb .app-detail-view img.meal-export{height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.cb .app-detail-view[aria-pressed=true]{width:max(100%,min(630px,145vw));max-width:680px;cursor:zoom-out;touch-action:auto}
+.cb .app-detail-view[aria-pressed=true] img{image-rendering:auto}
+.cb .app-fullnav{justify-content:center;gap:clamp(26px,4vw,56px);padding:12px 14px max(14px,env(safe-area-inset-bottom))}
+.cb .app-zoom-action{font-size:15px;gap:9px;min-height:44px;justify-content:center;min-width:102px;outline-color:#fff}
+.cb .app-zoom-action:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:811px) and (min-height:440px){
+ .cb .app-lightbox[open]{grid-template-rows:minmax(0,1fr);padding-block:16px}
+ .cb .app-fullbar,.cb .app-fullnav{position:absolute;z-index:1;inset:0 3vw;pointer-events:none;padding:0}
+ .cb .app-fullbar{top:18px;bottom:auto;align-items:flex-start}
+ .cb .app-fullbar button,.cb .app-fullnav button{pointer-events:auto}
+ .cb .app-fullname{flex-direction:column;align-items:flex-start;gap:.26em;max-width:21vw;font-size:18px}
+ .cb .app-fullnav{justify-content:space-between}
+ .cb .app-zoom-action{position:absolute;right:0;bottom:18px}
+ .cb .app-detail-view{width:calc((100dvh - 36px) * var(--photo-ratio));max-width:min(49vw,520px)}
+ .cb .app-detail-view[aria-pressed=true]{width:clamp(480px,58vw,650px);max-width:calc(100vw - 250px)}
+ .cb .app-lightbox:has(.app-detail-view[aria-pressed=true]) .app-fullname{max-width:calc(46vw - min(29vw,325px));font-size:16px}
+}
+@media(min-width:811px) and (max-width:1050px){
+ .cb .app-spread{column-gap:5%;grid-template-columns:.88fr 1.12fr}
+ .cb .app-toolbar{gap:8px}
+ .cb .app-stage .app-zoom{left:calc(100% + 9px)}
+ .cb .screen-copy h3{font-size:22px;margin-right:157px}
+ .cb .mast nav{gap:1.8vw;font-size:14px}
+}
+@media(max-width:810px){
+ .cb .app-spread{display:flex;flex-direction:column;align-items:stretch;padding-block:clamp(32px,5.5svh,66px);max-width:560px}
+ .cb .app-intro h2{font-size:clamp(37px,9.9vw,56px);margin-bottom:.24em}
+ .cb .app-intro p{max-width:48ch;font-size:clamp(15px,2.7vw,17px);line-height:1.45}
+ .cb .app-stage{margin-top:clamp(20px,3.2svh,30px)}
+ .cb .app-open{--screen:min(67vw,clamp(174px,23.5svh,278px))}
+ .cb .app-orbit{width:min(128%,520px)}
+ .cb .app-info{border:none;margin-top:24px;padding:0;--app-gap:clamp(7px,2.6vw,15px)}
+ .cb .app-toolbar{top:0;gap:8px}
+ .cb .screen-copy h3{font-size:clamp(21px,4vw,27px);margin:0 154px 7px 0}
+ .cb .screen-copy p{line-height:1.45;max-width:100%}
+ .cb .app-thumbs{margin-block:18px 3px}
+ .cb .app-zoom{left:calc(100% + 18px)}
+}
+@media(max-width:470px){
+ .cb .app-spread{padding-block:clamp(20px,3svh,32px)}
+ .cb .app-stage{margin-top:18px}
+ .cb .app-info{margin-top:16px}
+ .cb .app-stage .app-zoom{left:calc(100% + 12px);bottom:4px}
+ .cb .app-open{--screen:min(55vw,clamp(148px,20.6svh,258px))}
+ .cb #app-counter{font-size:13px}
+ .cb .screen-copy h3{font-size:21px;line-height:1.08;margin-right:149px}
+ .cb .app-toolbar{gap:6px}
+ .cb .app-thumbs button{border-radius:4px}
+ .cb .app-thumbs button::after{border-radius:7px;inset:-3px}
+ .cb .app-fullname{font-size:16px;gap:10px}
+ .cb .app-fullname span{font-size:12px}
+}
+@media(max-width:375px){
+ .cb .mast nav{font-size:clamp(12px,3.42vw,13px);gap:4px}
+ .cb .app-thumbs{--app-gap:7px}
+ .cb .screen-copy h3{font-size:19px}
+}
+
+/* Shared text roles across the project, gallery and study. */
+.cb.renew :is(h3,.team-roles dt,.plot-viz .paper-label){font-weight:600;letter-spacing:-.022em;font-family:var(--body)}
+.cb.renew :is(.app-intro p,.screen-copy p,.team-roles dd){font-size:clamp(1rem,1.3vw,1.125rem);line-height:var(--leading)}
+.cb.renew :is(.table-story,.study-inner,.app-intro,.instruct) p{font-weight:410;line-height:var(--leading);max-width:61ch}
+.cb.renew :is(.mast nav a,.film-link,.line-link,.try-link,.code-actions,.replay,.metrics button,.tabs button){font-weight:580}
+.cb.renew :is(.metrics,.app-toolbar,.levels,.rangehead,.study strong,.ticks,.anova,.run-summary){font-variant-numeric:tabular-nums}
+.cb.renew .source .code-actions{line-height:1.38;letter-spacing:.005em}
+.cb.renew .app-captions .screen-copy h3{line-height:1.12}
+.cb.renew .team-roles dd{letter-spacing:normal}
+.cb.renew .caption-a p{font-size:clamp(1rem,1.36vw,1.31rem);letter-spacing:normal;line-height:1.48}
+@media(max-width:810px){
+ .cb.renew .app-captions .screen-copy h3{font-size:clamp(1.165rem,4vw,1.63rem)}
+}
+@media(max-width:480px){
+ .cb.renew .app-intro h2{font-size:clamp(1.875rem,9.7vw,2.875rem)}
+ .cb.renew .exhibit h1{font-size:min(11.7vw,var(--cover-title))}
+ .cb.renew .app-info .app-captions h3{font-size:clamp(1.105rem,5vw,1.35rem)}
+ .cb.renew .app-captions .screen-copy p{line-height:1.48}
+}
 </style>
 </head><body id="top">
 <svg class="ink-svg" aria-hidden="true" style="position:absolute;pointer-events:none;height:0;width:0"><defs>
@@ -797,7 +943,7 @@ html:has(dialog[open]){overflow:hidden}
 </defs></svg><div class="chewm-project cb cb-a renew">
  <div class="sky"><a href="#a-content" class="go-content">Skip to project</a>
 <header class="mast shell"><a href="#top" class="signed"><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg>Chewm Buds</a>
-<nav aria-label="Project chapters"><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Members</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
+<nav aria-label="Project chapters"><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-app">App</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Members</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
  <div class="cover shell" id="a-content" tabindex="-1">
  <div class="exhibit">
  <svg aria-hidden="true" viewBox="0 0 738 550" class="orbits"><ellipse cx="369" cy="275" rx="244" ry="155" transform="rotate(-26 369 275)" opacity="0.66"/><ellipse cx="369" cy="275" rx="258" ry="166" transform="rotate(-26 369 275)" opacity="0.6"/><ellipse cx="369" cy="275" rx="272" ry="177" transform="rotate(-26 369 275)" opacity="0.53"/><ellipse cx="369" cy="275" rx="286" ry="188" transform="rotate(-26 369 275)" opacity="0.47"/><ellipse cx="369" cy="275" rx="300" ry="199" transform="rotate(-26 369 275)" opacity="0.4"/><ellipse cx="369" cy="275" rx="314" ry="210" transform="rotate(-26 369 275)" opacity="0.34"/><ellipse cx="369" cy="275" rx="328" ry="221" transform="rotate(-26 369 275)" opacity="0.28"/></svg>
@@ -893,7 +1039,81 @@ html:has(dialog[open]){overflow:hidden}
           <span class="pulses" aria-hidden="true"><i></i><i></i></span>
           <div><strong id="a-decision">Double tap</strong><span id="a-reason">The second peak falls inside the window. The motor pulses twice, 140 ms apart.</span></div>
         </div>
-      </div></div></section><section class="engineering section shell" id="a-code">
+      </div></div></section>
+<section class="bud-app" id="a-app" aria-labelledby="app-title" aria-roledescription="carousel">
+ <div class="shell app-spread">
+  <div class="app-intro">
+   <h2 id="app-title">Companion <em>app.</em></h2>
+   <p>In our app concept, soft rings show the rhythm of a meal. Chew counts stay off the screen.</p>
+  </div>
+  <div class="app-stage">
+   <svg class="app-orbit" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+    <g transform="rotate(-26 300 300)" stroke="currentColor">
+     <ellipse cx="300" cy="300" rx="228" ry="153"/>
+     <ellipse cx="300" cy="300" rx="250" ry="170"/>
+     <ellipse cx="300" cy="300" rx="272" ry="187"/>
+     <ellipse cx="300" cy="300" rx="294" ry="204"/>
+    </g>
+   </svg>
+   <button type="button" class="app-open" aria-haspopup="dialog" aria-label="Enlarge app screen · Home" aria-describedby="app-counter" title="Enlarge app screen">
+    <span class="app-glass">
+     <img class="wide-export" src="assets/app/home.png" width="430" height="856" loading="lazy" decoding="async" alt="Home screen with the mouse holding a wedge of cheese above the start button.">
+     <img class="long-export" src="assets/app/settings.png" width="390" height="1022" loading="lazy" decoding="async" alt="Settings showing three meal reminders, an ear hook connection and sound controls." hidden>
+     <img class="meal-export" src="assets/app/meal.png" width="390" height="1004" loading="lazy" decoding="async" alt="Three lavender rings above pause and finish controls, with sound and rhythm settings below." hidden>
+     <img class="standard-export" src="assets/app/finish.png" width="390" height="844" loading="lazy" decoding="async" alt="A smiling mouse with buttons to review one meal or the past four weeks." hidden>
+     <img class="standard-export" src="assets/app/rhythm.png" width="390" height="844" loading="lazy" decoding="async" alt="An example meal rhythm curve with a high point and a rest marked." hidden>
+     <img class="standard-export" src="assets/app/insight.png" width="390" height="844" loading="lazy" decoding="async" alt="A four-week grid shaded in purple, followed by a reflection." hidden>
+     <img class="wide-export" src="assets/app/history.png" width="430" height="867" loading="lazy" decoding="async" alt="A list of five meals with start times, durations and miniature rhythm plots." hidden>
+     <img class="standard-export" src="assets/app/progress.png" width="390" height="844" loading="lazy" decoding="async" alt="A journey map above three journal entries and a space for another." hidden>
+    </span>
+    <span class="app-zoom"><svg class="ico magnify" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 15.5 21 21M17.5 10.3a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0M7.3 10.3h6m-3-3v6"/></svg></span>
+   </button>
+  </div>
+  <div class="app-info">
+   <div class="app-toolbar" hidden>
+    <button type="button" class="gallery-key" data-step="-1" aria-label="Previous app screen"><svg class="ico back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <span id="app-counter" aria-live="off">01 / 08</span>
+    <button type="button" class="gallery-key" data-step="1" aria-label="Next app screen"><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </div>
+   <div class="app-captions" aria-live="polite" aria-atomic="true">
+    <div class="screen-copy">
+     <h3>Home</h3>
+     <p>A smiling mouse welcomes you back. The purple button lets you start a meal whenever you’re ready.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Meal settings</h3>
+     <p>Choose when to get a reminder, pick a sound like light rain and adjust the volume and pace of the cues.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>During a meal</h3>
+     <p>You can pause at any time, change the background sound or switch off the rhythmic cues.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Meal complete</h3>
+     <p>The mouse returns to cheer you on. You can go home, revisit this meal or look back over four weeks.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Meal rhythm</h3>
+     <p>The curve marks a peak and a pause in an 18-minute meal. A short reflection follows the chart.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Four weeks</h3>
+     <p>Each square stands for one day. Darker shades of purple mark days when you felt more present at meals.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Meal history</h3>
+     <p>Each entry pairs the start time and length of a meal with a small sketch of its rhythm.</p>
+    </div>
+    <div class="screen-copy" hidden>
+     <h3>Personal milestones</h3>
+     <p>A path marks personal milestones. One journal entry recalls taking the time to finish a bowl of warm porridge.</p>
+    </div>
+   </div>
+   <div class="app-thumbs" role="group" aria-label="Choose an app screen" hidden></div>
+  </div>
+ </div>
+</section>
+<section class="engineering section shell" id="a-code">
  <div class="section-head"><h2>Between <em>audio frames.</em></h2><p>Playback could keep the ESP32 busy while the jaw was moving. We decoded streamed audio on the computer and generated local audio in 128-frame blocks, leaving time to read the sensor between blocks.</p></div>
  <div class="source wide" data-ui>
         <div class="choices" role="group" aria-label="Choose a code excerpt" id="a-codeChoices" hidden>
@@ -1063,6 +1283,20 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
  <p>Zhejiang University · Spring 2026</p>
  <a href="#top">Back to top <svg aria-hidden="true" class="ico up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
  <dialog class="zoom-dialog" aria-label="Enlarged image"><button type="button" aria-label="Close image" autofocus><svg aria-hidden="true" class="ico cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><p id="image-caption"></p></dialog>
+ <dialog class="app-lightbox" aria-label="App screen gallery">
+  <div class="app-fullbar">
+   <div class="app-fullname" role="status"></div>
+   <button type="button" class="gallery-key" data-close aria-label="Close app gallery" autofocus><svg class="ico close" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="app-panning">
+   <button type="button" class="app-detail-view" aria-label="Zoom in" aria-pressed="false"></button>
+  </div>
+  <div class="app-fullnav">
+   <button type="button" class="gallery-key" data-step="-1" aria-label="Previous app screen"><svg class="ico back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+   <button type="button" class="app-zoom-action"><svg class="ico magnify" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 15.5 21 21M17.5 10.3a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0M7.3 10.3h6m-3-3v6"/></svg><span>Zoom in</span></button>
+   <button type="button" class="gallery-key" data-step="1" aria-label="Next app screen"><svg class="ico next" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </dialog>
 </div>
 <script>
 ;(() => {
@@ -1434,16 +1668,16 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
 
 
-—————————————————————————————-
+-----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-—————————————————————————————-
+-----------------------------------------------------------
 
 PREAMBLE
 The goals of the Open Font License (OFL) are to stimulate worldwide
@@ -1473,7 +1707,7 @@ copyright statement(s).
 distributed by the Copyright Holder(s).
 
 "Modified Version" refers to any derivative made by adding to, deleting,
-or substituting — in part or in whole — any of the components of the
+or substituting -- in part or in whole -- any of the components of the
 Original Version, by changing formats or by porting the Font Software to a
 new environment.
 
@@ -1573,5 +1807,142 @@ for(const [key,[title,offset,ys,shape]] of Object.entries(artframes)){
 }
 })()
 
+</script>
+<script>
+;(() => {
+ const gallery=document.getElementById('a-app')
+ const viewer=document.querySelector('.app-lightbox')
+ const trigger=gallery.querySelector('.app-open')
+ const images=Array.from(trigger.querySelectorAll('img'))
+ const captions=Array.from(gallery.querySelectorAll('.screen-copy'))
+ const strip=gallery.querySelector('.app-thumbs')
+ const counter=gallery.querySelector('#app-counter')
+ const zoomControl=viewer.querySelector('.app-zoom-action')
+ const pane=viewer.querySelector('.app-panning')
+ const detail=viewer.querySelector('.app-detail-view')
+ const viewerName=viewer.querySelector('.app-fullname')
+ const closeKey=viewer.querySelector('[data-close]')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const total=images.length
+ const titles=captions.map(item=>item.querySelector('h3').textContent)
+ const numeral=value=>String(value).padStart(2,'0')
+ const count=i=>numeral(i+1)+' / '+numeral(total)
+ let current=0
+ function setZoom(large,origin){
+  const b=detail.getBoundingClientRect()
+  const relativeX=origin?(origin.clientX-b.left)/b.width:.5
+  const relativeY=origin?(origin.clientY-b.top)/b.height:.5
+  const caption=large?'Fit to screen':'Zoom in'
+  detail.setAttribute('aria-pressed',String(large))
+  detail.setAttribute('aria-label',caption+' · '+titles[current])
+  zoomControl.querySelector('span').textContent=caption
+  zoomControl.querySelector('path').setAttribute('d','M15.5 15.5 21 21M17.5 10.3a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0M7.3 10.3h6'+(large?'':'m-3-3v6'))
+  pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2
+  pane.scrollTop=0
+  if(large&&origin){
+   const bounds=pane.getBoundingClientRect()
+   pane.scrollLeft=relativeX*detail.offsetWidth-(origin.clientX-bounds.left)
+   pane.scrollTop=relativeY*detail.offsetHeight-(origin.clientY-bounds.top)
+  }
+ }
+ function viewFull(){
+  const im=images[current].cloneNode()
+  im.hidden=false
+  im.loading='eager'
+  im.decoding='sync'
+  // Only the meal export has a full transparent strip below the artboard.
+  const artHeight=im.classList.contains('meal-export')?844:im.height
+  detail.style.setProperty('--photo-ratio',String(im.width/artHeight))
+  if(im.height===867)im.style.setProperty('--tail','2.65%')
+  detail.replaceChildren(im)
+  const order=document.createElement('span')
+  order.textContent=count(current)
+  viewerName.replaceChildren(order,titles[current])
+  setZoom(false)
+ }
+ function select(index){
+  const previous=current
+  current=(index+total)%total
+  images.forEach((image,i)=>{
+   image.hidden=i!==current
+   captions[i].hidden=i!==current
+   thumbs[i].setAttribute('aria-pressed',String(i===current))
+  })
+  counter.textContent=count(current)
+  trigger.setAttribute('aria-label','Enlarge app screen · '+titles[current])
+  if(viewer.open)viewFull()
+  if(current!==previous&&!reduced.matches){
+   const target=viewer.open?detail:images[current]
+   target.animate?.([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'})
+  }
+ }
+ const thumbs=images.map((image,i)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.title=titles[i]
+  btn.setAttribute('aria-label',titles[i]+', '+(i+1)+' of '+total)
+  const frame=document.createElement('span')
+  frame.className='app-mini'
+  const copy=image.cloneNode()
+  copy.alt=''
+  copy.hidden=false
+  frame.append(copy)
+  btn.append(frame)
+  btn.addEventListener('click',()=>select(i))
+  strip.append(btn)
+  return btn
+ })
+ for(const region of [gallery,viewer]){
+  region.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>select(current+Number(btn.dataset.step))))
+  region.addEventListener('keydown',e=>{
+   if(e.altKey||e.metaKey||e.ctrlKey)return
+   const next={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:total-1}[e.key]
+   if(next===undefined)return
+   e.preventDefault()
+   select(next)
+   if(strip.contains(e.target))thumbs[current].focus({preventScroll:true})
+  })
+ }
+ function swipe(target){
+  let start=null
+  target.addEventListener('touchstart',e=>{
+   start=e.touches.length===1&&detail.getAttribute('aria-pressed')!=='true'?e.touches[0]:null
+  },{passive:true})
+  target.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true})
+  target.addEventListener('touchcancel',()=>start=null)
+  target.addEventListener('touchend',e=>{
+   if(!start||!e.changedTouches.length)return
+   const dx=e.changedTouches[0].clientX-start.clientX
+   const dy=e.changedTouches[0].clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy)){
+    if(e.cancelable)e.preventDefault()
+    select(current+(dx<0?1:-1))
+   }
+  },{passive:false})
+ }
+ swipe(gallery.querySelector('.app-stage'))
+ swipe(pane)
+ trigger.addEventListener('click',()=>{
+  if(typeof viewer.showModal!=='function'){
+   window.open(images[current].src,'_blank','noopener')
+   return
+  }
+  viewer.showModal()
+  viewFull()
+ })
+ detail.addEventListener('click',e=>setZoom(detail.getAttribute('aria-pressed')!=='true',e.detail?e:null))
+ zoomControl.addEventListener('click',()=>setZoom(detail.getAttribute('aria-pressed')!=='true'))
+ closeKey.addEventListener('click',()=>viewer.close())
+ viewer.addEventListener('click',e=>{if(e.target===pane||e.target===viewer)viewer.close()})
+ viewer.addEventListener('close',()=>{
+  setZoom(false)
+  detail.replaceChildren()
+  trigger.focus({preventScroll:true})
+ })
+ select(0)
+ strip.hidden=false
+ gallery.querySelector('.app-toolbar').hidden=false
+})()
 </script>
 </body></html>
