@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Chewm Buds is an ear-worn prototype for sensing jaw motion and delivering bone-conduction audio and rhythmic haptic feedback. Explore the hardware, firmware and experiments.">
-  <meta name="theme-color" content="#e7e0f2">
+  <meta name="theme-color" content="#e4dcf0">
   <title>Chewm Buds</title>
   <meta name="author" content="Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
   <style>
@@ -235,12 +235,12 @@ body{margin:0}
 .cb-a .piece-fit{width:76%!important;height:auto!important;aspect-ratio:1;object-fit:cover!important;border-radius:50%}
 .cb-a .piece-wire{width:89%!important;filter:drop-shadow(5px 16px 14px #45325d21)}
 @keyframes object-entry{from{opacity:.56;transform:translateY(13px) rotate(6deg)}to{opacity:1;transform:none}}
-.cb-a .view-selector{position:absolute;bottom:0;left:52%;translate:-50% 0;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:550;color:#443455}
-.cb-a .view-selector button{border:1px solid #af9fbe;border-radius:50%;height:42px;width:42px;display:grid;place-items:center}
-.cb-a .view-selector button:hover{background:#ffffff8c;border-color:#836d9b;transform:translateX(2px)}
-.cb-a .view-selector button:first-child:hover{transform:translateX(-2px)}
-.cb-a .view-selector .ico{width:19px;height:19px}
-.cb-a .view-name{min-width:84px;text-align:center;white-space:nowrap}
+
+
+
+
+
+
 .cb-a .caption-a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 clamp(34px,3.8vw,70px);margin-top:-48px;min-height:110px;pointer-events:none}
 .cb-a .caption-a p{color:#423750;width:33%;max-width:414px;font-size:clamp(17px,1.56vw,23px);line-height:1.38;letter-spacing:-.019em;text-wrap:pretty}
 .cb-a .try-link{pointer-events:auto;font-size:16px;align-self:center;gap:16px}
@@ -262,7 +262,7 @@ body{margin:0}
 @media(max-width:1100px){
  .cb-a .exhibit{height:44vw;min-height:380px}
  .cb-a .caption-a p{font-size:17px}
- .cb-a .view-selector{gap:6px}
+
  .cb-a .try-link{gap:10px;font-size:15px}
  .cb-a .caption-a{margin-top:-58px}
  .cb-a .table-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -278,7 +278,7 @@ body{margin:0}
  .cb-a .piece-fit{max-width:min(61vw,320px)}
  .cb-a .piece-wire{max-width:min(66vw,320px)}
  .cb-a .orbits{left:50%;top:55%;width:118%;max-width:647px;height:79%}
- .cb-a .view-selector{left:50%;bottom:0;gap:9px}
+
  .cb-a .caption-a{padding:26px 0 33px;margin:0;gap:20px}
  .cb-a .caption-a p{width:55%}
  .cb-a .table-story{display:flex;flex-direction:column;align-items:stretch}
@@ -291,7 +291,7 @@ body{margin:0}
  .cb-a .caption-a{flex-direction:column;align-items:center;gap:16px;padding:22px 0 30px}
  .cb-a .caption-a p{font-size:17px;line-height:1.41;width:98%;text-align:center;text-wrap:balance}
  .cb-a .try-link span{height:34px;width:34px}
- .cb-a .view-selector button{width:40px;height:40px}
+
  .cb-a .source{border-radius:0}
 }
 
@@ -512,9 +512,289 @@ body{margin:0}
 }
 
 
+
+/* Product, prototype and study */
+.cb.renew{--ink:#29213c;--soft:#574e68;--accent:#65488d;--panel:#f1ecf7;--paper:#fffdfe;--line:#dcd3e5;--pitch:clamp(64px,7.15vw,118px)}
+.renew .sky{background:#e4dcf0}
+.renew .sky::before{background:radial-gradient(ellipse 47% 78% at 52% 44%,#fffdfa 0%,#f2edf8 49%,transparent 100%)}
+.renew .orbits{opacity:.58;stroke:#aa94bf}
+.renew .makers{color:#443550;--space:clamp(15px,2.25vw,36px);padding-block:16px;font-weight:500;font-size:clamp(14px,1.14vw,17px)}
+.renew .strip{display:flex;align-items:center;justify-content:center;gap:13px;position:absolute;bottom:0;left:51%;translate:-50% 0}
+.renew .strip button{display:grid;place-items:center;position:relative;height:52px;width:52px;border-radius:50%;background:#fff9;transition:scale .28s ease-out}
+.renew .strip button::after{content:"";position:absolute;inset:-4px;border:1.25px solid transparent;border-radius:50%}
+.renew .strip button[aria-pressed=true]::after{border-color:#69548c}
+.renew .strip button:hover{scale:1.06}
+.renew .strip img{width:84%;height:84%;object-fit:contain;border-radius:inherit}
+.renew .strip button:nth-child(2) img{width:100%;height:100%;object-fit:cover}
+.renew .caption-a p{font-size:clamp(16px,1.39vw,21px);line-height:1.45;text-wrap:balance;color:#473954;max-width:35ch}
+.renew .try-link{font-size:clamp(15px,1.17vw,18px)}
+.renew .piece-main{filter:drop-shadow(9px 16px 12px #4c34622c)}
+.renew .table-story{gap:clamp(32px,6.2vw,112px);padding-block:var(--pitch)}
+.renew :is(.wear,.test,.sample,.meal) .photo{border-radius:12px}
+.renew .photo:where(:not(.portraits .photo)) .zoom{height:32px;width:32px;box-shadow:none;right:14px;bottom:14px}
+.renew .circuit .zoom{left:14px;right:auto}
+.renew :is(.section-head,.instruct,.study-inner,.table-story) h2{letter-spacing:-.039em;line-height:1.03}
+.renew .table-story h2,.renew .study-inner h2{font-size:clamp(54px,5.6vw,86px);text-wrap:balance}
+.renew .table-story h2 em,.renew .study-inner h2 em,.renew .instruct h2 em{font-size:1.08em;letter-spacing:-.024em}
+.renew :is(.engineering,.prototype-head,.data) h2 em{font:inherit;color:inherit;letter-spacing:inherit}
+.renew :is(.engineering,.prototype-head,.data) h2{font-size:clamp(39px,3.8vw,59px);line-height:1.06}
+.renew .prototype-head h2 em{display:inline}
+.renew .prototype-head h2{max-width:11.5em;text-wrap:balance}
+.renew .circuit .photo{background:#f6f4f9;border-radius:13px}
+.renew .circuit .photo img{mix-blend-mode:multiply}
+.renew .part-readout{padding-block:27px}
+.renew .board-note{margin-block:18px 23px}
+.renew .signal-info h3{font-size:clamp(25px,2.42vw,36px);letter-spacing:-.035em}
+.renew .bench h3{font-size:clamp(26px,2.6vw,42px);font-weight:500;letter-spacing:-.032em}
+.renew .bench img,.renew .photo:where(:not(.portraits .photo)) img{transition:transform .42s cubic-bezier(.25,1,.35,1)}
+.renew .demo{background:#ede6f6}
+.renew .demo .band{fill:#d9c9ec}
+.renew .demo .motion{stroke-width:2.25px}
+.renew .demo .pulses{gap:8px;width:52px;flex:none}
+.renew .demo .pulses i{width:6px;height:26px}
+.renew .demo .pulses::before,.renew .demo .pulses::after{content:'';width:5px;height:9px;background:#8c72ad;border-radius:5px;flex:none}
+.renew .demo .pulses i+i{height:35px}
+.renew .demo .quiet .pulses i{height:7px}
+.renew .demo .quiet .pulses{opacity:.7}
+.renew .demo .rangehead output{font-size:clamp(30px,3.6vw,51px);font-weight:500;color:#51326f}
+.renew .demo input[type=range]{width:calc(83.33333% + 22px);margin-left:calc(12.12121% - 11px)}
+.renew .source{padding-inline:clamp(24px,2.5vw,40px);background:#2d2540}
+.renew .choices{gap:clamp(19px,2.4vw,44px)}
+.renew .choices button{font-size:14px}
+.renew .excerpt pre{font-size:clamp(12px,1.05vw,15px);line-height:1.73}
+.renew .excerpt strong{font-weight:500}
+.renew .code-actions{font-size:14px}
+.renew .study{background:linear-gradient(to bottom,#f3eef9 0%,#faf8fc 48%,#f8f5fb 100%)}
+.renew .study-inner .meal{width:min(100%,388px)}
+.renew .study .meal .photo{border-radius:12px}
+.renew .study .meal .zoom{bottom:14px;right:14px}
+.renew .method h3{font-size:clamp(31px,3.15vw,46px);line-height:1.12;font-weight:500}
+.renew .method .factorial{font-weight:550;letter-spacing:0}
+.renew .levels{font-size:15px}
+.renew .levels div{padding:11px 0}
+.renew .method .finding{font-size:clamp(17px,1.46vw,21px);line-height:1.4;font-weight:500;letter-spacing:-.023em}
+.renew .metrics{gap:clamp(15px,2.45vw,48px)}
+.renew .plot{margin-top:26px}
+.renew .study .plot .photo{display:block;box-sizing:border-box;line-height:1.35;text-align:left;color:var(--ink);padding:0;background:none;border-radius:0}
+.renew .study .plot .zoom{background:transparent;box-shadow:none;right:0;top:0;bottom:auto;border:1px solid #cfc3da;width:32px;height:32px}
+.renew .study .plot .photo:hover .zoom{background:#60407f;color:white}
+.renew .plot-viz{display:block;width:100%;font:500 14px/1.3 var(--body)}
+.renew .plot-viz .paper-label{display:block;font-weight:560;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.028em;padding:1px 39px 0 0;line-height:1.25}
+.renew .paper-key{display:flex;flex-wrap:wrap;gap:6px 21px;margin:12px 0 24px;align-items:center;color:#49415e}
+.renew .paper-key>span{display:inline-flex;gap:7px;align-items:center}
+.renew .paper-key i{height:9px;width:9px;display:inline-block;border-radius:50%;background:var(--one)}
+.renew .paper-key>span+span i{border-radius:1px;background:var(--two)}
+.renew .plot-viz .axis{position:relative;display:block;margin:0 10px 42px 34px;height:clamp(205px,19.5vw,320px)}
+.renew .axis .graph-lines{position:absolute;inset:0;display:block;pointer-events:none}
+.renew .axis .tick-y{width:100%;position:absolute;left:0;border-top:1px solid #dcd4e6;height:0}
+.renew .axis .tick-y span{font-size:13px;color:#60556e;position:absolute;right:calc(100% + 10px);top:-1px;translate:0 -50%;font-variant-numeric:tabular-nums}
+.renew .axis .paper-x{display:flex;width:100%;justify-content:space-around;position:absolute;top:calc(100% + 10px);left:0;font-size:13px;color:#514660}
+.renew .axis .paper-x span{flex:1;text-align:center}
+.renew .axis .print-origin{display:block;position:absolute;inset:0;overflow:hidden}
+.renew .axis .print-origin img{position:absolute;max-width:none;width:var(--imgw);height:121.33%;left:var(--offset);top:-7.75%;filter:url(#ink-filter);clip-path:var(--notch);object-fit:fill;transform:none!important}
+.renew .plot figcaption{line-height:1.55;color:var(--soft);font-size:clamp(15px,1.24vw,17px);padding-top:16px;border-top:1px solid var(--line)}
+.renew .zoom-dialog.plot-zoom img{width:100%;max-width:100%;height:auto}
+.renew .zoom-dialog.plot-zoom button{position:relative;top:0;right:0;margin:6px 8px 3px auto;width:38px;height:38px}
+.renew .zoom-dialog.plot-zoom{padding:0 8px}
+@media(min-width:811px){
+ .renew .mast{height:clamp(64px,8.75vh,84px)}
+ .renew .exhibit{height:clamp(344px,min(41.5vw,100svh - 261px),635px);min-height:0}
+ .renew .caption-a{min-height:0;margin-top:-57px;padding-bottom:clamp(16px,2.4svh,28px)}
+ .renew .caption-a p{width:32%}
+ .renew h1{top:43.5%;font-weight:500;letter-spacing:-.04em}
+ .renew .piece{top:44%;height:86%}
+ .renew .piece-fit{max-height:95%}
+ .renew .orbits{top:44%;height:105%;width:67%}
+ .renew .strip{bottom:5px}
+ .renew .bench{width:100%;grid-template-columns:minmax(0,.96fr) minmax(0,1.02fr) minmax(0,1.02fr);column-gap:4.5%;margin-top:calc(var(--pitch)*.82)}
+ .renew .bench>div{grid-column:1;grid-row:1}
+ .renew .bench .sample{grid-column:2;grid-row:1}
+ .renew .bench img{aspect-ratio:1/1;object-fit:cover;object-position:50% 48%}
+ .renew .bench .test{align-self:end}
+ .renew .data{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr)}
+ .renew .study-inner{grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:8%}
+ .renew .study-inner .meal{justify-self:end}
+ .renew .experiment{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(42px,7vw,135px)}
+}
+@media(min-width:1025px){
+ .renew .engineering{display:grid;grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr);align-items:center;gap:5%}
+ .renew .engineering .section-head{display:block;margin-bottom:0}
+ .renew .engineering .section-head h2{margin-bottom:25px}
+ .renew .engineering .section-head h2 em{display:inline}
+ .renew .engineering .excerpt pre{font-size:clamp(12px,1vw,14px)}
+}
+@media(max-width:1100px){
+ .renew .strip button{width:43px;height:43px}
+ .renew .strip{gap:12px}
+ .renew .caption-a p{font-size:16px}
+ .renew .metrics{gap:15px}
+}
+@media(max-width:810px){
+ .renew .table-story h2,.renew .study-inner h2{font-size:clamp(44px,8.5vw,60px)}
+ .renew .strip{left:50%;bottom:6px}
+ .renew .exhibit{height:clamp(365px,92vw,527px)}
+ .renew .piece{height:66%;top:51%}
+ .renew .orbits{top:51%;height:75%}
+ .renew .caption-a{padding:19px 0 21px;gap:14px}
+ .renew .table-story{gap:28px}
+ .renew .table-story .picture{order:1}
+ .renew .part-readout{padding:22px 0}
+ .renew .bench img{aspect-ratio:1/1;object-fit:cover}
+ .renew .bench{gap:18px}
+ .renew .study-inner .meal{width:min(100%,420px)}
+ .renew .plot .axis{height:clamp(185px,51vw,290px)}
+ .renew .plot .paper-key{font-size:13px}
+ .renew .plot .axis :is(.paper-x,.tick-y span){font-size:12.5px}
+ .renew .circuit .zoom{top:10px;left:10px}
+}
+@media(max-width:575px){
+ .renew .caption-a{gap:12px}
+ .renew .exhibit{height:clamp(309px,93vw,416px)}
+ .renew .piece{height:63%;top:51%}
+ .renew .makers{font-size:13px;--space:8px;padding-block:13px}
+ .renew .strip button{width:39px;height:39px}
+ .renew .strip{gap:14px}
+ .renew .choices{gap:12px}
+ .renew .choices button{font-size:13px}
+ .renew .source{padding:0 var(--pad)}
+ .renew .metrics{gap:6px}
+ .renew .plot-viz .axis{margin-left:29px}
+ .renew .study .plot .zoom{width:29px;height:29px}
+ .renew .plot .axis .tick-y span{right:calc(100% + 6px)}
+ .renew .table-story h2,.renew .study-inner h2{font-size:clamp(39px,10.9vw,54px)}
+}
+
+
+#a-bench{scroll-margin-top:clamp(22px,4vw,60px)}
+.renew .strip button:focus-visible{outline-offset:7px}
+.renew .strip button:first-child{background:#e3dceb}
+.renew .strip button:first-child img{filter:drop-shadow(1px 2px 2px #4b316033)}
+.renew .source .excerpt pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:575px){
+ .renew .excerpt pre .indent{display:inline-block;width:2ch;overflow:hidden;vertical-align:top;white-space:pre}
+ .renew .excerpt pre{font-size:clamp(11.75px,3.1vw,13px);line-height:1.64}
+ .renew .source .excerpt pre code{white-space:inherit}
+ .renew .source .excerpt{padding-bottom:22px}
+ .renew .excerpt pre{margin:19px 0 14px}
+}
+@media(max-width:372px){
+ .renew .choices{gap:8px}
+ .renew .choices button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.renew .strip button,.renew .photo img{transition:none}}
+
+
+/* Standalone presentation */
+.cb .photo.enlarge{width:100%}
+.cb .cover .strip{left:50%}
+.cb .strip button{min-width:44px;min-height:44px}
+.cb .strip button img{aspect-ratio:1}
+.cb .prototype-head{margin-bottom:clamp(23px,2.75vw,42px)}
+.cb .board-note{margin:0 auto 22px;font-size:15px;color:var(--accent)}
+.cb .part-readout{margin-top:30px}
+.cb .skip-study{display:inline-flex;gap:.5em;align-items:center;min-height:44px;color:var(--accent);font-size:15px;font-weight:550;line-height:1.4}
+.cb .skip-study .ico{width:17px;height:17px}
+.cb .skip-study:hover{text-decoration:underline;text-underline-offset:4px}
+.cb .demo input[type=range]{height:38px}
+.cb .demo input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px}
+.cb .demo input[type=range]::-webkit-slider-runnable-track{background:#c7b7db}
+.cb .demo input[type=range]::-moz-range-track{background:#c7b7db}
+.cb .demo .rangehead output{white-space:nowrap}
+.cb .demo .test-signal{margin-bottom:14px}
+.cb .demo .pulses{padding:0}
+.cb .source .excerpt pre{tab-size:2;padding-bottom:0}
+.cb .source .choices button{min-height:48px}
+.cb .source .choices button:focus-visible{outline-offset:-1px}
+.cb .results-view{min-width:0}
+.cb .zoom-dialog.plot-zoom button{width:44px;height:44px;margin:4px 0 0 auto;right:0;background:var(--panel)}
+.cb .zoom-dialog.plot-zoom img{width:100%;height:auto;max-height:calc(96svh - 132px);object-fit:contain}
+.cb .zoom-dialog.plot-zoom p{font-size:14px;line-height:1.4}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:810px){
+ .cb .instruct .replay{margin-top:14px}
+ .cb .instruct .skip-study{font-size:14px}
+ .cb .instruct .replay,.cb .skip-study{width:fit-content}
+ .cb .strip button{width:44px;height:44px}
+ .cb .plot .paper-key{margin-bottom:20px}
+ .cb .demo .instrument{gap:23px}
+ .cb .demo .test-signal{margin-top:22px}
+}
+@media(max-width:575px){
+ .cb .engineering .source{margin-inline:calc(-1 * var(--pad))}
+ .cb .part-readout{margin-top:24px}
+ .cb .study .plot .photo{padding:0}
+ .cb .makers{column-gap:0;row-gap:4px}
+ .cb .makers .name-pair>span{font-size:14px}
+}
+@media(max-width:360px){
+ .cb .caption-a p{font-size:15px}
+ .cb .demo .rangehead output{font-size:26px}
+ .cb .demo .rangehead label{font-size:14px}
+ .cb .code-actions{font-size:13px}
+}
+
+/* Keep each view inside the space between the title and controls. */
+.cb .piece{container-type:size;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.cb .piece .piece-fit{width:min(76%,91cqh)!important;max-height:none}
+.cb .piece .piece-wire{height:min(100%,calc(100% - 24px))!important}
+@media(max-width:810px){
+ .cb .exhibit{--cover-title:clamp(44px,11.7vw,80px)}
+ .cb .exhibit h1{font-size:var(--cover-title)}
+ .cb .piece{top:calc(41px + var(--cover-title));bottom:66px;height:auto;translate:-50% 0}
+ .cb .piece .piece-fit{width:min(94%,98cqh)!important}
+ .cb .piece .piece-wire{height:100%!important}
+ .cb .piece .piece-main{scale:1.085}
+ .cb .orbits{top:53%}
+}
+@media(max-width:575px){
+ .cb .exhibit{--cover-title:clamp(43px,12.2vw,70px)}
+ .cb .strip{bottom:7px}
+}
+@media(max-width:365px){
+ .cb .exhibit{height:330px}
+ .cb .board-note{font-size:14px;text-wrap:balance}
+ .cb .demo h2{font-size:clamp(32px,10vw,37px)}
+}
+
+
+/* The original photo and drawing, with credits in the same order as the photo. */
+.cb .team-paper{
+ --ink:#2b223e;--soft:#5f5671;--accent:#65478c;--line:#dcd5e7;--paper:#fdfcfe;
+ --pitch:clamp(74px,8.25vw,126px);
+ color:var(--ink);background:var(--paper)
+}
+.cb .team-roles{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:28px clamp(22px,3vw,48px);margin:clamp(22px,2.6vw,40px) 0 0;
+ border-top:1px solid var(--line);padding-top:clamp(23px,2.3vw,34px)
+}
+.cb .team-roles dt{
+ font-size:clamp(18px,1.53vw,22px);font-weight:550;line-height:1.22;
+ letter-spacing:-.024em;color:var(--ink)
+}
+.cb .team-roles dd{
+ margin:9px 0 0;color:var(--soft);font-size:clamp(15px,1.14vw,16px);
+ line-height:1.55;letter-spacing:-.006em;text-wrap:pretty
+}
+@media(max-width:1000px){
+ .cb .team-roles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw}
+}
+@media(max-width:810px){
+ .cb .team-paper{--pitch:68px}
+ .cb .team-roles{margin-top:32px}
+}
+@media(max-width:575px){
+ .cb .team-roles{grid-template-columns:minmax(0,1fr);gap:21px;margin-top:25px}
+ .cb .team-roles dd{margin-top:5px}
+}
 </style>
 </head><body id="top">
-<div class="chewm-project cb cb-a" data-edition="a">
+<svg class="ink-svg" aria-hidden="true" style="position:absolute;pointer-events:none;height:0;width:0"><defs>
+<filter id="ink-filter" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix type="matrix" in="SourceGraphic" values="0 0 0 0 .39  0 0 0 0 .28  0 0 0 0 .56  -4.3 0 4.3 0 0" result="plum"/>
+<feColorMatrix type="matrix" in="SourceGraphic" values="0 0 0 0 .70  0 0 0 0 .35  0 0 0 0 .195  2.25 0 -2.25 0 0" result="ochre"/>
+<feMerge><feMergeNode in="plum"/><feMergeNode in="ochre"/></feMerge></filter>
+</defs></svg><div class="chewm-project cb cb-a renew">
  <div class="sky"><a href="#a-content" class="go-content">Skip to project</a>
 <header class="mast shell"><a href="#top" class="signed"><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg>Chewm Buds</a>
 <nav aria-label="Project chapters"><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Members</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
@@ -527,24 +807,23 @@ body{margin:0}
    <img class="piece-fit" hidden src="assets/wear.webp" alt="A wearer with the open ear hook in place">
    <img class="piece-wire" hidden src="assets/wire.webp" alt="The wired ESP32 board, audio circuit and sensor">
  </div>
- <div class="view-selector"><button type="button" data-step="-1" aria-label="Previous view"><svg aria-hidden="true" class="ico back" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></svg></button>
- <span class="view-name" role="status">Ear hook</span>
- <button type="button" data-step="1" aria-label="Next view"><svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+ <div class="strip" role="group" aria-label="Product views"></div>
  </div>
- <div class="caption-a"><p>An ear-worn prototype that senses chewing and responds with sound and touch.</p>
+ <div class="caption-a"><p>An ear hook that senses jaw movement and pairs gentle taps with sound masking at mealtimes.</p>
  <a class="try-link" href="#a-demo">Try the rhythm demo <span><svg aria-hidden="true" class="ico down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg></span></a></div>
  <a class="makers" href="#a-members" aria-label="Meet the team · Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
  <span class="name-pair"><span>Meixi Chen</span><span>Guanrong Lian</span></span>
  <span class="name-pair"><span>Yike Jin</span><span>Zhenchen Zhang</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg>
 </a>
  </div></div>
- <main class="chapters"><div class="table-story shell">
-  <figure class="picture wear"><a class="photo" href="assets/wear.webp" aria-label="Enlarge photograph · The open ear hook follows the ear and leaves the ear canal clear"><img loading="lazy" src="assets/wear.webp" alt="The open ear hook follows the ear and leaves the ear canal clear"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a></figure>
+ <main class="chapters"><div class="table-story shell" id="a-story">
+  <figure class="picture wear"><button type="button" class="photo enlarge" aria-label="Enlarge photograph · The open ear hook follows the ear and leaves the ear canal clear"><img loading="lazy" src="assets/wear.webp" alt="The open ear hook follows the ear and leaves the ear canal clear"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></button></figure>
   <div><h2>A quieter <em>meal.</em></h2><p>For some people recovering from anorexia, the sound of their own chewing can make it hard to stay at the table. We designed Chewm Buds to soften that sound while leaving the ear canal open for conversation.</p>
   <p>The ear hook senses jaw movement. Bone conduction delivers a masking sound, and a small motor taps against the skin.</p><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch the project film</a></div></div><section id="a-hardware" class="hardware section shell">
  <div class="section-head prototype-head"><h2>Inside the <em>prototype.</em></h2>
  <p>We put the motion sensor, motor and transducer on the ear hook. Wires connect them to the ESP32 and audio boards, so we could tune the circuit without reprinting the shell.</p></div>
  <div class="assembly" aria-label="Explore the wired prototype">
+ <div class="board-note">Select a component to see how it connects.</div>
  <div class="board-map">
   <div class="circuit">
    <button type="button" class="photo enlarge" aria-label="Enlarge · The wired ear hook, ESP32 and two external audio boards"><img loading="lazy" decoding="async" width="1100" height="978" src="assets/prototype.webp" alt="The wired ear hook, ESP32 and two external audio boards"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
@@ -568,7 +847,6 @@ body{margin:0}
  <span class="part-id" aria-hidden="true">7</span><img width="56" height="57" alt="" src="assets/part-lra.webp" loading="lazy">
  <span class="part-txt"><b>0832 LRA</b><span>Vibration motor</span></span></button></div>
  </div>
- <div class="board-note">Select a component to see how it connects.</div>
  <div class="part-readout" role="region" aria-live="polite" aria-label="Component details"><div class="signal-info" id="part-drv" hidden>
  <div><h3>DRV2605L</h3><span class="place">Ear hook · haptic driver</span></div>
  <div><p>The ESP32 sends a pattern over I²C. The DRV2605L supplies the waveform that starts and stops the vibration motor.</p><div class="signal-path"><span>ESP32</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>I²C</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>DRV2605L</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>0832 LRA</span></div></div></div><div class="signal-info" id="part-esp32">
@@ -585,16 +863,17 @@ body{margin:0}
  <div><h3>0832 LRA</h3><span class="place">Ear hook · vibration motor</span></div>
  <div><p>The linear resonant actuator rests against the skin behind the ear. It gives a light tap, two taps 140 ms apart or a stronger tap. We switched it off for control trials.</p><div class="signal-path"><span>DRV2605L</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>0832 LRA</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg><span>Skin contact</span></div></div></div></div>
  </div>
- <div class="bench">
- <figure class="picture sample"><a class="photo" href="assets/sample.webp" aria-label="Enlarge photograph · A hand holding the two-tone 3D-printed ear hook"><img loading="lazy" src="assets/sample.webp" alt="A hand holding the two-tone 3D-printed ear hook"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a><figcaption>3D-printed fit model</figcaption></figure>
+ <div class="bench" id="a-bench">
+ <figure class="picture sample"><button type="button" class="photo enlarge" aria-label="Enlarge photograph · A hand holding the two-tone 3D-printed ear hook"><img loading="lazy" src="assets/sample.webp" alt="A hand holding the two-tone 3D-printed ear hook"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></button><figcaption>3D-printed fit model</figcaption></figure>
  <div><h3>Testing the fit</h3><p>The printed shell let us check where the hook touched the skin. With the wired prototype in place, we monitored the motion signal on a laptop.</p></div>
- <figure class="picture test"><a class="photo" href="assets/test.webp" aria-label="Enlarge photograph · A tester wearing the prototype while monitoring serial output on a laptop"><img loading="lazy" src="assets/test.webp" alt="A tester wearing the prototype while monitoring serial output on a laptop"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a><figcaption>Reading the live signal</figcaption></figure>
+ <figure class="picture test"><button type="button" class="photo enlarge" aria-label="Enlarge photograph · A tester wearing the prototype while monitoring serial output on a laptop"><img loading="lazy" src="assets/test.webp" alt="A tester wearing the prototype while monitoring serial output on a laptop"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></button><figcaption>Reading the live signal</figcaption></figure>
  </div>
  </section><section class="demo section" id="a-demo"><div class="shell instrument">
  <div class="instruct"><h2>Two peaks, <em>two taps.</em></h2>
  <p>The firmware looks for two peaks <strong>320 to 900 ms apart</strong> and filters out large movements. After a match, it waits 1.8 seconds before listening for the next pair.</p>
  <p>Drag the second peak or use the slider. Both simulated peaks pass the motion thresholds.</p>
- <button type="button" class="replay"><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg>Play this pattern</button></div>
+ <button type="button" class="replay"><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg>Play animation</button>
+ <a class="skip-study" href="#a-study">Study with 10 healthy volunteers <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
  <div class="detector wide" data-ui>
         <div class="rangehead">
           <label for="a-gap">Time between peaks</label>
@@ -696,7 +975,7 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
             <option value="2">Recording C</option><option value="3">Recording D</option>
           </select>
         </div>
-        <div id="a-logSummary" role="status"><span>39 events</span><span>6.31 s mean gap</span><span>M2 audio</span><span>V1 light tap</span></div>
+        <div id="a-logSummary" role="status"><span>39 events</span><span>6.31 s mean gap</span><span>M2 low-frequency masking</span><span>V1 light single tap</span></div>
         <div class="graphs" id="a-graph"><div class="track"><b>Acceleration</b><span>0–1.2 m/s²</span></div><svg role="img" aria-label="Mean acceleration magnitude by five-second interval" viewBox="0 0 680 92" preserveAspectRatio="none"><path class="trace" d="M6.81 84.07 L20.42 58.93 L34.04 50.67 L47.66 71.13 L61.27 68.6 L74.89 65.2 L88.51 58 L102.12 56.27 L115.74 54.53 L129.36 61.8 L142.97 69.6 L156.59 69.27 L170.2 76.07 L183.82 58.13 L197.44 76.4 L211.05 75.87 L224.67 82.13 L238.29 80.13 L251.9 76.6 L265.52 77.67 L279.13 79.47 L292.75 80.2 L306.37 77 L319.98 80.93 L333.6 80.4 L347.22 75.73 L360.83 69.27 L374.45 76.07 L388.07 79.13 L401.68 71.93 L415.3 77.33 L428.91 81.87 L442.53 82.73 L456.15 78.73 L469.76 79.6 L483.38 81.13 L497 79.93 L510.61 78 L524.23 82.73 L537.85 80.67 L551.46 81.93 L565.08 81.27 L578.69 65.13 L592.31 73.73 L605.93 78.4 L619.54 78.6 L633.16 74.87 L646.78 71.8 L660.39 68.13 L673.6 69.07"/><circle class="mark" cx="6.81" cy="84.07" r="3.6"><title>0–5 s · 0.029 m/s²</title></circle><circle class="mark" cx="20.42" cy="58.93" r="3.6"><title>5–10 s · 0.406 m/s²</title></circle><circle class="mark" cx="34.04" cy="50.67" r="3.6"><title>10–15 s · 0.530 m/s²</title></circle><circle class="mark" cx="47.66" cy="71.13" r="3.6"><title>15–20 s · 0.223 m/s²</title></circle><circle class="mark" cx="61.27" cy="68.6" r="3.6"><title>20–25 s · 0.261 m/s²</title></circle><circle class="mark" cx="74.89" cy="65.2" r="3.6"><title>25–30 s · 0.312 m/s²</title></circle><circle class="mark" cx="88.51" cy="58" r="3.6"><title>30–35 s · 0.420 m/s²</title></circle><circle class="mark" cx="102.12" cy="56.27" r="3.6"><title>35–40 s · 0.446 m/s²</title></circle><circle class="mark" cx="115.74" cy="54.53" r="3.6"><title>40–45 s · 0.472 m/s²</title></circle><circle class="mark" cx="129.36" cy="61.8" r="3.6"><title>45–50 s · 0.363 m/s²</title></circle><circle class="mark" cx="142.97" cy="69.6" r="3.6"><title>50–55 s · 0.246 m/s²</title></circle><circle class="mark" cx="156.59" cy="69.27" r="3.6"><title>55–60 s · 0.251 m/s²</title></circle><circle class="mark" cx="170.2" cy="76.07" r="3.6"><title>60–65 s · 0.149 m/s²</title></circle><circle class="mark" cx="183.82" cy="58.13" r="3.6"><title>65–70 s · 0.418 m/s²</title></circle><circle class="mark" cx="197.44" cy="76.4" r="3.6"><title>70–75 s · 0.144 m/s²</title></circle><circle class="mark" cx="211.05" cy="75.87" r="3.6"><title>75–80 s · 0.152 m/s²</title></circle><circle class="mark" cx="224.67" cy="82.13" r="3.6"><title>80–85 s · 0.058 m/s²</title></circle><circle class="mark" cx="238.29" cy="80.13" r="3.6"><title>85–90 s · 0.088 m/s²</title></circle><circle class="mark" cx="251.9" cy="76.6" r="3.6"><title>90–95 s · 0.141 m/s²</title></circle><circle class="mark" cx="265.52" cy="77.67" r="3.6"><title>95–100 s · 0.125 m/s²</title></circle><circle class="mark" cx="279.13" cy="79.47" r="3.6"><title>100–105 s · 0.098 m/s²</title></circle><circle class="mark" cx="292.75" cy="80.2" r="3.6"><title>105–110 s · 0.087 m/s²</title></circle><circle class="mark" cx="306.37" cy="77" r="3.6"><title>110–115 s · 0.135 m/s²</title></circle><circle class="mark" cx="319.98" cy="80.93" r="3.6"><title>115–120 s · 0.076 m/s²</title></circle><circle class="mark" cx="333.6" cy="80.4" r="3.6"><title>120–125 s · 0.084 m/s²</title></circle><circle class="mark" cx="347.22" cy="75.73" r="3.6"><title>125–130 s · 0.154 m/s²</title></circle><circle class="mark" cx="360.83" cy="69.27" r="3.6"><title>130–135 s · 0.251 m/s²</title></circle><circle class="mark" cx="374.45" cy="76.07" r="3.6"><title>135–140 s · 0.149 m/s²</title></circle><circle class="mark" cx="388.07" cy="79.13" r="3.6"><title>140–145 s · 0.103 m/s²</title></circle><circle class="mark" cx="401.68" cy="71.93" r="3.6"><title>145–150 s · 0.211 m/s²</title></circle><circle class="mark" cx="415.3" cy="77.33" r="3.6"><title>150–155 s · 0.130 m/s²</title></circle><circle class="mark" cx="428.91" cy="81.87" r="3.6"><title>155–160 s · 0.062 m/s²</title></circle><circle class="mark" cx="442.53" cy="82.73" r="3.6"><title>160–165 s · 0.049 m/s²</title></circle><circle class="mark" cx="456.15" cy="78.73" r="3.6"><title>165–170 s · 0.109 m/s²</title></circle><circle class="mark" cx="469.76" cy="79.6" r="3.6"><title>170–175 s · 0.096 m/s²</title></circle><circle class="mark" cx="483.38" cy="81.13" r="3.6"><title>175–180 s · 0.073 m/s²</title></circle><circle class="mark" cx="497" cy="79.93" r="3.6"><title>180–185 s · 0.091 m/s²</title></circle><circle class="mark" cx="510.61" cy="78" r="3.6"><title>185–190 s · 0.120 m/s²</title></circle><circle class="mark" cx="524.23" cy="82.73" r="3.6"><title>190–195 s · 0.049 m/s²</title></circle><circle class="mark" cx="537.85" cy="80.67" r="3.6"><title>195–200 s · 0.080 m/s²</title></circle><circle class="mark" cx="551.46" cy="81.93" r="3.6"><title>200–205 s · 0.061 m/s²</title></circle><circle class="mark" cx="565.08" cy="81.27" r="3.6"><title>205–210 s · 0.071 m/s²</title></circle><circle class="mark" cx="578.69" cy="65.13" r="3.6"><title>210–215 s · 0.313 m/s²</title></circle><circle class="mark" cx="592.31" cy="73.73" r="3.6"><title>215–220 s · 0.184 m/s²</title></circle><circle class="mark" cx="605.93" cy="78.4" r="3.6"><title>220–225 s · 0.114 m/s²</title></circle><circle class="mark" cx="619.54" cy="78.6" r="3.6"><title>225–230 s · 0.111 m/s²</title></circle><circle class="mark" cx="633.16" cy="74.87" r="3.6"><title>230–235 s · 0.167 m/s²</title></circle><circle class="mark" cx="646.78" cy="71.8" r="3.6"><title>235–240 s · 0.213 m/s²</title></circle><circle class="mark" cx="660.39" cy="68.13" r="3.6"><title>240–245 s · 0.268 m/s²</title></circle><circle class="mark" cx="673.6" cy="69.07" r="3.6"><title>245–249.7 s · 0.254 m/s²</title></circle></svg><div class="track count"><b>Events per window</b><span>0–2</span></div><svg role="img" aria-label="Event counts over the same recording" class="events" viewBox="0 0 680 54" preserveAspectRatio="none"><rect x="15.25" y="28" width="10.35" height="24" rx="2"><title>5–10 s · 1 event</title></rect><rect x="28.87" y="28" width="10.35" height="24" rx="2"><title>10–15 s · 1 event</title></rect><rect x="42.49" y="28" width="10.35" height="24" rx="2"><title>15–20 s · 1 event</title></rect><rect x="56.1" y="28" width="10.35" height="24" rx="2"><title>20–25 s · 1 event</title></rect><rect x="69.72" y="4" width="10.35" height="48" rx="2"><title>25–30 s · 2 events</title></rect><rect x="83.34" y="4" width="10.35" height="48" rx="2"><title>30–35 s · 2 events</title></rect><rect x="96.95" y="28" width="10.35" height="24" rx="2"><title>35–40 s · 1 event</title></rect><rect x="124.19" y="28" width="10.35" height="24" rx="2"><title>45–50 s · 1 event</title></rect><rect x="137.8" y="28" width="10.35" height="24" rx="2"><title>50–55 s · 1 event</title></rect><rect x="151.42" y="4" width="10.35" height="48" rx="2"><title>55–60 s · 2 events</title></rect><rect x="165.03" y="28" width="10.35" height="24" rx="2"><title>60–65 s · 1 event</title></rect><rect x="178.65" y="4" width="10.35" height="48" rx="2"><title>65–70 s · 2 events</title></rect><rect x="192.27" y="28" width="10.35" height="24" rx="2"><title>70–75 s · 1 event</title></rect><rect x="219.5" y="4" width="10.35" height="48" rx="2"><title>80–85 s · 2 events</title></rect><rect x="260.35" y="28" width="10.35" height="24" rx="2"><title>95–100 s · 1 event</title></rect><rect x="301.2" y="4" width="10.35" height="48" rx="2"><title>110–115 s · 2 events</title></rect><rect x="314.81" y="28" width="10.35" height="24" rx="2"><title>115–120 s · 1 event</title></rect><rect x="342.05" y="28" width="10.35" height="24" rx="2"><title>125–130 s · 1 event</title></rect><rect x="355.66" y="4" width="10.35" height="48" rx="2"><title>130–135 s · 2 events</title></rect><rect x="369.28" y="28" width="10.35" height="24" rx="2"><title>135–140 s · 1 event</title></rect><rect x="396.51" y="28" width="10.35" height="24" rx="2"><title>145–150 s · 1 event</title></rect><rect x="410.13" y="28" width="10.35" height="24" rx="2"><title>150–155 s · 1 event</title></rect><rect x="423.74" y="28" width="10.35" height="24" rx="2"><title>155–160 s · 1 event</title></rect><rect x="450.98" y="28" width="10.35" height="24" rx="2"><title>165–170 s · 1 event</title></rect><rect x="573.52" y="28" width="10.35" height="24" rx="2"><title>210–215 s · 1 event</title></rect><rect x="587.14" y="4" width="10.35" height="48" rx="2"><title>215–220 s · 2 events</title></rect><rect x="627.99" y="28" width="10.35" height="24" rx="2"><title>230–235 s · 1 event</title></rect><rect x="641.61" y="28" width="10.35" height="24" rx="2"><title>235–240 s · 1 event</title></rect><rect x="655.22" y="4" width="10.35" height="48" rx="2"><title>240–245 s · 2 events</title></rect><rect x="668.74" y="28" width="9.73" height="24" rx="2"><title>245–249.7 s · 1 event</title></rect></svg><div class="timeaxis"><span>0 s</span><span>124.8 s</span><span>249.7 s</span></div></div>
         <figcaption>Four test recordings contain 85 detector events. Each point shows the mean magnitude of logged acceleration over five seconds. Bars count events in the same window.</figcaption>
       </figure></section><section class="study section" id="a-study">
@@ -707,7 +986,7 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
   <a href="#a-masking">Sound masking <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
   <a href="#a-haptics">Haptic feedback <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
  </div>
- </div><figure class="picture meal"><a class="photo" href="assets/meal.webp" aria-label="Enlarge photograph · A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><img loading="lazy" src="assets/meal.webp" alt="A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></a></figure></div>
+ </div><figure class="picture meal"><button type="button" class="photo enlarge" aria-label="Enlarge photograph · A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><img loading="lazy" src="assets/meal.webp" alt="A wearer having lunch, with the ear hook and the three project illustrations in the foreground"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></button></figure></div>
  <article class="experiment shell" id="a-masking">
  <div class="method"><h3>Sound masking</h3>
  <p class="factorial">Experiment 1 <span>·</span> 100 trials</p>
@@ -751,6 +1030,7 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
      <table aria-label="Device acceptance ratings"><thead><tr><th scope="col">Effect</th><th scope="col">df</th><th scope="col">F</th><th scope="col">p</th></tr></thead><tbody><tr><th scope="row">Masking</th><td>1, 9</td><td>38.42</td><td>&lt; 0.001</td></tr><tr><th scope="row">Vibration</th><td>3, 27</td><td>1.86</td><td>0.160</td></tr><tr><th scope="row">Masking × vibration</th><td>3, 27</td><td>0.60</td><td>0.624</td></tr></tbody></table>
     </details></figure></div></div></article>
 </section>
+<div class="team-paper">
 <section id="a-members" class="members shell section" aria-labelledby="member-head">
  <h2 id="member-head">Team <em>members.</em></h2>
  <div class="portraits">
@@ -758,29 +1038,47 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
  <figcaption>From left to right, Yike Jin, Zhenchen Zhang, Guanrong Lian and Meixi Chen.</figcaption></figure>
  <figure class="team-sketch"><button type="button" class="photo enlarge" aria-label="Enlarge · The four team members drawn in colored pencil by Guanrong Lian"><img loading="lazy" decoding="async" width="1340" height="677" src="assets/team-sketch.webp" alt="The four team members drawn in colored pencil by Guanrong Lian"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H3v4M17 3h4v4M3 17v4h4M21 17v4h-4"/></svg></span></button>
  <figcaption>Team sketch by Guanrong Lian</figcaption></figure>
- </div></section>
+ </div>
+ <dl class="team-roles" aria-label="Team contributions">
+  <div>
+   <dt>Yike Jin</dt>
+   <dd>Co-developed and debugged the hardware and code. Ran experiments and analyzed the results.</dd>
+  </div>
+  <div>
+   <dt>Zhenchen Zhang</dt>
+   <dd>Co-developed and debugged the hardware and code. Ran experiments and took project photos.</dd>
+  </div>
+  <div>
+   <dt>Guanrong Lian</dt>
+   <dd>Modeled the ear hook, coordinated mold fabrication and designed the app interface. Took photos, acted in the film and edited it.</dd>
+  </div>
+  <div>
+   <dt>Meixi Chen</dt>
+   <dd>Coordinated hardware tasks, wrote up the experiments, directed the film and prepared the presentation slides.</dd>
+  </div>
+ </dl>
+</section>
+</div>
 </main><footer class="shell footer"><div class="credits"><div><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg><h3>Chewm Buds</h3></div>
  <p>Zhejiang University · Spring 2026</p>
  <a href="#top">Back to top <svg aria-hidden="true" class="ico up" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
- <dialog class="zoom-dialog" aria-label="Enlarged image"><button type="button" aria-label="Close image" autofocus><svg aria-hidden="true" class="ico cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""><p></p></dialog>
+ <dialog class="zoom-dialog" aria-label="Enlarged image"><button type="button" aria-label="Close image" autofocus><svg aria-hidden="true" class="ico cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><p id="image-caption"></p></dialog>
 </div>
 <script>
 ;(() => {
-const initialized=new WeakSet()
-function setup(root){
- if(initialized.has(root))return
- initialized.add(root)
- const edition=root.dataset.edition
-'use strict'
+const root=document.querySelector('.chewm-project')
 
 // Five-second aggregates. Each item corresponds to one test recording.
 const recordings = [{"duration":249.7,"eventCount":39,"meanGap":6.31,"audio":"M2","haptic":"V1","bins":[0,1,1,1,1,2,2,1,0,1,1,2,1,2,1,0,2,0,0,1,0,0,2,1,0,1,2,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,2,0,0,1,1,2,1],"amp":[0.029,0.406,0.53,0.223,0.261,0.312,0.42,0.446,0.472,0.363,0.246,0.251,0.149,0.418,0.144,0.152,0.058,0.088,0.141,0.125,0.098,0.087,0.135,0.076,0.084,0.154,0.251,0.149,0.103,0.211,0.13,0.062,0.049,0.109,0.096,0.073,0.091,0.12,0.049,0.08,0.061,0.071,0.313,0.184,0.114,0.111,0.167,0.213,0.268,0.254]},{"duration":83.2,"eventCount":10,"meanGap":8.6,"audio":"M3","haptic":"V3","bins":[1,0,1,0,1,1,1,0,0,0,0,0,2,1,1,1,0],"amp":[0.141,0.063,0.071,0.623,1.061,0.38,0.488,0.246,1.048,0.714,0.59,0.312,0.301,0.347,0.119,0.141,0.134]},{"duration":66.3,"eventCount":17,"meanGap":3.66,"audio":"M4","haptic":"V3","bins":[0,2,0,2,0,1,2,1,2,2,1,2,2,0],"amp":[0.239,0.226,0.135,0.279,0.113,0.186,0.274,0.332,0.191,0.54,0.275,0.407,0.277,0.049]},{"duration":60.6,"eventCount":19,"meanGap":3.0,"audio":"M3","haptic":"V3","bins":[1,1,1,2,2,2,2,2,2,2,1,1,0],"amp":[0.188,0.825,0.425,0.267,0.385,0.43,0.376,0.252,0.378,0.527,0.379,0.301,null]}]
 const MIN_GAP = 320, MAX_GAP = 900
 
+const settings=Object.fromEntries([...root.querySelectorAll('.levels div')].map(row=>[
+  row.querySelector('dt').textContent, row.querySelector('dd').textContent.toLowerCase()
+]))
 function summary(run) {
   const items = [
     run.eventCount + ' events', run.meanGap.toFixed(2) + ' s mean gap',
-    run.audio + ' audio', run.haptic + (run.haptic === 'V1' ? ' light tap' : ' strong tap')
+    run.audio + ' ' + settings[run.audio], run.haptic + ' ' + settings[run.haptic]
   ]
   return items.map(txt => '<span>'+txt+'</span>').join('')
 }
@@ -817,60 +1115,49 @@ function graphs(run) {
     '<div class="timeaxis"><span>0 s</span><span>'+(run.duration/2).toFixed(1)+' s</span><span>'+run.duration.toFixed(1)+' s</span></div>'
 }
 
-const $ = selector => root.querySelector(selector.replace(/#([a-zA-Z])/g, '#'+edition+'-$1'))
+const $ = selector => root.querySelector(selector.replace(/^#/, '#a-'))
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-const all=(name)=>Array.from(root.querySelectorAll(name.replace('#codeChoices','.choices')))
+const all=(name)=>Array.from(root.querySelectorAll(name))
 const animate=(el,frames,duration,delay=0)=>{
  if(!el || reducedMotion.matches) return
  el.animate?.(frames,{duration,delay,easing:'cubic-bezier(.22,.75,.27,1)'})
 }
-const beat=(element,delay=0)=>{
- animate(element,[{transform:'translateY(0)'},{transform:'translateY(-8px)',offset:.42},{transform:'translateY(0)'}],137,delay)
+function keyboardSelect(container,items) {
+  container.addEventListener('keydown',event=>{
+    if(event.altKey || event.metaKey || event.ctrlKey || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return
+    const i = items.indexOf(event.target)
+    if(i<0)return
+    event.preventDefault()
+    const count = items.length
+    const next = event.key==='Home'?0:event.key==='End'?count-1:(i+(event.key==='ArrowRight'?1:count-1))%count
+    items[next].focus({preventScroll:true})
+    items[next].click()
+  })
 }
-if(edition==='a'){
- const views=all('.piece img'),names=['Ear hook','On the ear','Electronics']
- let pos=0
- const changeView=(d)=>{
-   pos=(pos+d+views.length)%views.length
-   views.forEach((img,num)=>img.hidden=num!==pos)
-   root.querySelector('.view-name').textContent=names[pos]
-   animate(root.querySelector('.piece'),[{opacity:.54,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'none'}],420)
- }
- all('[data-step]').forEach(b=>b.addEventListener('click',()=>changeView(Number(b.dataset.step))))
- root.querySelector('.view-selector').addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();changeView(e.key==='ArrowRight'?1:-1)}
- })
-}else {
- const peek=$('.peek'),tap=$('.tap'),stage=$('.stage'),echo=all('.echoes i')
- let state=false, timer=0
- peek.addEventListener('click',()=>{
-   state=!state
-   peek.setAttribute('aria-pressed',String(state))
-   peek.querySelector('.scribble').textContent=state?'Ear hook':'Peek inside'
-   stage.querySelector('.piece-main').hidden=state
-   stage.querySelector('.piece-wire').hidden=!state
-   animate($('.device'),[{opacity:.48,transform:'scale(.84)'},{opacity:1,transform:'none'}],420)
-   beat($('.peek .mouse'))
- })
- tap.addEventListener('click',()=>{
-   clearTimeout(timer)
-   const tip=$('.preview-status')
-   tip.textContent='Two taps, 140 ms apart'
-   echo.forEach((el,i)=>animate(el,[{opacity:.8,transform:'scale(.6)'},{opacity:0,transform:'scale(1.45)'}],680,i*140))
-   beat($('.tap .mouse'))
-   beat($('.tap .mouse'),140)
-   animate($('.device'),[{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.2},{transform:'translateY(0)',offset:.48},{transform:'translateY(-6px)',offset:.69},{transform:'none'}],284)
-   timer=setTimeout(()=>tip.textContent='',2550)
- })
- const buttons=all('.app-switch button')
- buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-   all('.phone img').forEach((img,j)=>img.hidden=i!==j)
-   animate($('.phone'),[{opacity:.55,transform:'translateX(7px)'},{opacity:1,transform:'none'}],225)
-   beat($('.app-art .mouse'))
- }))
-}
+
+const strip=$('.strip'), images=all('.piece img')
+const views=['Ear hook','On the ear','Electronics']
+const thumbs=images.map((image,index)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.title=views[index]
+  btn.setAttribute('aria-label',views[index])
+  btn.setAttribute('aria-pressed',String(!image.hidden))
+  const preview=new Image()
+  preview.alt=''
+  preview.src=image.src
+  btn.append(preview)
+  btn.addEventListener('click',()=>{
+    if(!image.hidden)return
+    images.forEach((img,i)=>{img.hidden=i!==index})
+    thumbs.forEach((thumb,i)=>thumb.setAttribute('aria-pressed',String(i===index)))
+    animate($('.piece'),[{opacity:.5,transform:'translateY(5px) scale(.98)'},{opacity:1,transform:'none'}],330)
+  })
+  strip.append(btn)
+  return btn
+})
+keyboardSelect(strip,thumbs)
 
 const dial = $('#gap')
 dial.hidden = false
@@ -900,12 +1187,16 @@ function update() {
     }
   }
 }
+function stopPattern(){
+  for(const el of [chart,$('#outcome')])el.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
+}
+dial.addEventListener('input',stopPattern)
 dial.addEventListener('input', update)
 update()
 function drag(e) {
   const r=chart.getBoundingClientRect()
   dial.value=String(Math.round(((e.clientX-r.left)/r.width*660 - 30)*2))
-  update()
+  dial.dispatchEvent(new Event('input',{bubbles:true}))
 }
 chart.style.cursor='ew-resize'
 chart.style.touchAction='pan-y'
@@ -931,7 +1222,7 @@ const runPattern=()=>{
     setTimeout(()=>{play.innerHTML=old;play.disabled=false},1200)
     return
  }
- chart.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
+ stopPattern()
  animate($('#motionPath'),[{clipPath:'inset(0 95.45% 0 0)'},{clipPath:'inset(0 '+((630-gap/2)/660*100)+'% 0 0)'}],gap)
  const flash=[{r:'5px',opacity:.7},{r:'11px',opacity:1},{r:'5px',opacity:1}]
  animate($('.first'),flash,200)
@@ -939,12 +1230,11 @@ const runPattern=()=>{
  if(matched) {
    all('.pulses i').forEach((p,i)=>{
      animate(p,[{transform:'scaleY(.3)'},{transform:'scaleY(1.6)'},{transform:'scaleY(1)'}],190,secs+i*140)
-     beat($('.buddy .mouse'),secs+i*140)
    })
  } else animate($('#decision'),[{opacity:.2},{opacity:1}],350,secs)
 }
 play.addEventListener('click',runPattern)
-dial.addEventListener('input',()=>chart.getAnimations?.({subtree:true}).forEach(a=>a.cancel()))
+
 const pickPart=(key)=>{
  const buttons=all('.assembly [data-part]')
  if(!buttons.some(button=>button.dataset.part===key))return
@@ -969,21 +1259,9 @@ all('.results-view').forEach(view=>{
   })
   options.forEach((o,j)=>o.setAttribute('aria-pressed',String(j===idx)))
  }
- options.forEach((b,i)=>{
-  b.addEventListener('click',()=>setMetric(i))
-  b.addEventListener('keydown',(e)=>{
-   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
-   e.preventDefault()
-   const n=options.length
-   const j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:n-1))%n
-   options[j].focus()
-   setMetric(j)
-  })
- })
+ options.forEach((btn,i)=>btn.addEventListener('click',()=>setMetric(i)))
+ keyboardSelect(view.querySelector('.metrics'),options)
 })
-
-
-
 
 const list=$('#runs')
 list.hidden=false
@@ -995,8 +1273,8 @@ function changeRun() {
 list.addEventListener('change', changeRun)
 changeRun()
 
-const excerpts=[...all('.excerpt')]
-const tabs=[...all('#codeChoices button')]
+const excerpts=all('.excerpt')
+const tabs=all('.choices button')
 const copy=$('#copy')
 let selected=0, reset
 function choose(i) {
@@ -1006,7 +1284,11 @@ function choose(i) {
   copy.textContent='Copy excerpt'
   $('#copied').textContent=''
 }
-tabs.forEach((item,i)=>item.addEventListener('click',() => choose(i)))
+tabs.forEach((item,i)=>{
+  item.setAttribute('aria-controls',excerpts[i].id)
+  item.addEventListener('click',()=>choose(i))
+})
+keyboardSelect($('#codeChoices'),tabs)
 choose(0)
 $('#codeChoices').hidden=false
 copy.hidden=false
@@ -1036,13 +1318,14 @@ copy.addEventListener('click',async()=>{
 
 const box=$('dialog')
 if (typeof box.showModal==='function') {
+  const fullImage = new Image()
+  box.insertBefore(fullImage,box.querySelector('p'))
   all('.photo').forEach(a=>a.addEventListener('click',e=>{
-    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     const photo=a.querySelector('img')
     box.classList.toggle('plot-zoom',Boolean(photo.closest('.plot')))
-    box.querySelector('img').src=photo.src
-    box.querySelector('img').alt=photo.alt
+    fullImage.src=photo.src
+    fullImage.alt=photo.alt
     box.querySelector('p').textContent=photo.alt
     box.showModal()
     box.scrollTop=0
@@ -1053,13 +1336,6 @@ if (typeof box.showModal==='function') {
 }
 
 
-}
-function mount(){document.querySelectorAll('.cb[data-edition]').forEach(setup)}
-mount()
-if (!document.querySelector('.cb[data-edition]')) {
- const watch=new MutationObserver(()=>{if(document.querySelector('.cb[data-edition]')){mount();watch.disconnect()}})
- watch.observe(document.body,{childList:true,subtree:true})
-}
 })()
 
 </script>
@@ -1253,4 +1529,49 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<script>
+(()=>{
+const pick=(q,r=document)=>r.querySelector(q)
+// On compact screens reduce the long alignment spaces in the first excerpt without modifying copied code.
+const listing=pick('.excerpt code')
+for(const t of Array.from(listing.childNodes)){
+ if(t.nodeType!==Node.TEXT_NODE||!/[ ]{12,}/.test(t.textContent))continue
+ const f=document.createDocumentFragment()
+ t.textContent.split(/( {12,})/).forEach((part,i)=>{
+  if(i%2){const span=document.createElement('span');span.className='indent';span.textContent=part;f.append(span)}
+  else f.append(part)
+ })
+ t.replaceWith(f)
+}
+const uv=(ns,x)=>((x/ns)*100).toFixed(4)+'%'
+// The six images keep their original marks and error bars. Only the frame, series inks and labels change.
+const artframes={
+ experience:['Overall experience',128,[[6,221],[5,423],[4,624],[3,824],[2,1026]],'a'],
+ attention:['Attention relief',128,[[6,216],[5,418],[4,620],[3,822],[2,1024]],'a'],
+ timing:['Chew interval standard deviation (s)',155.5,[[4.5,208],[4,408],[3.5,607],[3,808],[2.5,1008]],'b'],
+ rate:['Chews per minute',172.5,[[16.5,155],[16,273],[15.5,391],[15,509],[14.5,628],[14,746],[13.5,864],[13,983],[12.5,1101]],'c'],
+ relaxation:['Eating relaxation',155.5,[[4,189],[3.8,304],[3.6,421],[3.4,536],[3.2,652],[3,768],[2.8,884],[2.6,999],[2.4,1116]],'b'],
+ acceptance:['Device acceptance',172.5,[[4,157],[3.75,291],[3.5,425],[3.25,561],[3,695],[2.75,829],[2.5,964],[2.25,1099]],'d']
+}
+const legendClip={
+ a:'polygon(0 22%,22% 22%,22% 0,100% 0,100% 100%,0 100%)',
+ b:'polygon(0 0,77% 0,77% 21%,100% 21%,100% 100%,0 100%)',
+ c:'polygon(0 0,100% 0,100% 75.25%,77% 75.25%,77% 100%,0 100%)',
+ d:'polygon(0 22%,31% 22%,31% 0,100% 0,100% 100%,0 100%)'
+}
+for(const [key,[title,offset,ys,shape]] of Object.entries(artframes)){
+ const food=shape==='a'
+ const button=pick('#plot-'+key+' .photo')
+ const im=pick('img',button)
+ const viz=document.createElement('span');viz.className='plot-viz'
+ viz.style.cssText='--one:'+(food?'#63488f':'#b25831')+';--two:'+(food?'#b25831':'#63488f')+';--notch:'+legendClip[shape]+';--imgw:'+uv(1642-offset,1680)+';--offset:'+uv(1642-offset,-offset)
+ const names=food?['Chips','Banana']:['No masking','Combined masking']
+ const xlist=food?['M0','M1','M2','M3','M4']:['V0','V1','V2','V3']
+ viz.innerHTML='<span class="paper-label">'+title+'</span><span class="paper-key">'+names.map(n=>'<span><i></i>'+n+'</span>').join('')+'</span><span class="axis"><span class="graph-lines">'+ys.map(([value,y])=>'<span class="tick-y" style="top:'+uv(1038.5,y-80.5)+'"><span>'+value+'</span></span>').join('')+'</span><span class="print-origin"></span><span class="paper-x">'+xlist.map(l=>'<span>'+l+'</span>').join('')+'</span></span>'
+ button.prepend(viz)
+ pick('.print-origin',viz).appendChild(im)
+}
+})()
+
+</script>
 </body></html>
