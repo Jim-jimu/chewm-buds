@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Chewm Buds is an ear-worn prototype for sensing jaw motion and delivering bone-conduction audio and rhythmic haptic feedback. Explore the hardware, firmware and experiments.">
+  <meta name="description" content="Chewm Buds explores sound masking and optional taps for people who find mealtime sounds distressing during recovery from anorexia nervosa or ARFID.">
   <meta name="theme-color" content="#e4dcf0">
   <title>Chewm Buds</title>
   <meta name="author" content="Meixi Chen, Guanrong Lian, Yike Jin, Zhenchen Zhang">
@@ -175,7 +175,6 @@ body{margin:0}
  .cb .mast .signed{font-size:1.1rem}
  .cb :is(.table-story,.instrument,.study-inner,.data,.section-head,.companion){grid-template-columns:minmax(0,1fr);gap:28px}
  .cb h2{font-size:clamp(40px,7.5vw,56px);max-width:19ch}
- .cb .table-story .picture{grid-row:2}
  .cb .picture img{max-height:560px;object-fit:cover}
  .cb .prototype img{object-fit:contain}
  .cb .bench{grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
@@ -536,6 +535,65 @@ body{margin:0}
 .renew .caption-a p{font-size:clamp(16px,1.39vw,21px);line-height:1.45;text-wrap:balance;color:#473954;max-width:35ch}
 .renew .try-link{font-size:clamp(15px,1.17vw,18px)}
 .renew .piece-main{filter:drop-shadow(9px 16px 12px #4c34622c)}
+/* Story: a pause at lunch, followed by the design question and its context. */
+.renew .story{padding-block-start:clamp(56px,6.35vw,102px)}
+.renew .story-scene{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+ column-gap:5.5%
+}
+.renew .story-scene img{width:100%;height:auto}
+.renew .story-scene h2{font-size:clamp(48px,6vw,82px);margin-bottom:.38em}
+.renew .story-scene h2 em{white-space:nowrap}
+.renew .story-lunch{max-width:44ch;font-size:clamp(1.0625rem,1.43vw,1.25rem);line-height:1.54;text-wrap:pretty}
+.renew .story-pause{
+ margin-top:clamp(24px,2.5vw,40px);color:var(--ink);font-family:var(--display);
+ font-variation-settings:var(--display-axes);font-size:clamp(1.25rem,2.04vw,1.78rem);
+ font-weight:430;line-height:1.32;letter-spacing:-.022em;text-wrap:balance
+}
+.renew .story-pause em{
+ display:flex;align-items:center;gap:.47em;margin-bottom:.22em;
+ font-size:1.48em;line-height:1.06;letter-spacing:-.028em;color:var(--accent)
+}
+.renew .story-rest{width:4.1em;height:.84em;overflow:visible}
+.renew .story-rest path{stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.8}
+.renew .story-ground{
+ display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8%;
+ padding-block-start:clamp(26px,2.7vw,40px);margin-block-start:clamp(32px,3.6vw,54px);
+ border-block-start:1px solid var(--line)
+}
+.renew .story a{
+ color:var(--accent);text-decoration:underline;text-decoration-color:var(--tone);
+ text-decoration-thickness:1px;text-underline-offset:.19em
+}
+.renew .story a:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor}
+.renew .story a:focus-visible{outline-offset:3px}
+.renew .story-intent p{max-width:63ch}
+.renew .story-question{text-wrap:balance;font-weight:570;margin-top:.82em;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.4;color:var(--ink);letter-spacing:-.016em}
+.renew .story-context{font-size:clamp(.9375rem,1.18vw,1rem);line-height:1.5;font-variant-numeric:lining-nums}
+.renew .story-context h3{font-size:1.04em;line-height:1.4;margin-bottom:.48em}
+.renew .story-context p+p{margin-top:.7em}
+.renew .story-context :is(a,span){white-space:nowrap}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .renew .story-rest{animation:trace-rest linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes trace-rest{from{clip-path:inset(-5% 70% -5% -5%)}to{clip-path:inset(-5%)}}
+ }
+}
+@media(max-width:1050px){
+ .renew .story-ground{gap:6%;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .renew .story-scene{column-gap:4%;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:810px){
+ .renew .story-scene,.renew .story-ground{grid-template-columns:minmax(0,1fr)}
+ .renew .story-copy{display:contents}
+ .renew .story-scene img{grid-row:2;width:min(100%,466px);justify-self:center;margin-block:20px 26px}
+ .renew .story-scene h2{font-size:clamp(2.375rem,11.5vw,4rem);margin:0}
+ .renew .story-lunch{max-width:54ch}
+ .renew .story-pause{font-size:clamp(1.28rem,4.85vw,1.67rem)}
+ .renew .story-ground{row-gap:24px;margin-block-start:27px;padding-block-start:24px}
+ .renew .story-context{max-width:62ch}
+ .renew .story-context h3{margin-bottom:.32em}
+}
 .renew .table-story{gap:clamp(32px,6.2vw,112px);padding-block:var(--pitch)}
 .renew :is(.wear,.test,.sample,.meal) .photo{border-radius:12px}
 .renew .photo:where(:not(.portraits .photo)) .zoom{height:32px;width:32px;box-shadow:none;right:14px;bottom:14px}
@@ -642,7 +700,6 @@ body{margin:0}
  .renew .orbits{top:51%;height:75%}
  .renew .caption-a{padding:19px 0 21px;gap:14px}
  .renew .table-story{gap:28px}
- .renew .table-story .picture{order:1}
  .renew .part-readout{padding:22px 0}
  .renew .bench img{aspect-ratio:1/1;object-fit:cover}
  .renew .bench{gap:18px}
@@ -943,7 +1000,7 @@ html:has(dialog[open]){overflow:hidden}
 </defs></svg><div class="chewm-project cb cb-a renew">
  <div class="sky"><a href="#a-content" class="go-content">Skip to project</a>
 <header class="mast shell"><a href="#top" class="signed"><svg class="signature" viewBox="0 0 43 28" aria-hidden="true"><path d="M1 14h4c4 0 4.8-8.4 7-8.4 3 0 1.4 17.1 4.8 17.1C20 22.7 18.6 2 22 2s1.8 24 5.1 24c3 0 2-17.6 4.7-17.6S34 14 38 14h4"/></svg>Chewm Buds</a>
-<nav aria-label="Project chapters"><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-app">App</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Members</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
+<nav aria-label="Project chapters"><a href="#a-story">Story</a><a href="#a-hardware">Hardware</a><a href="#a-demo">Demo</a><a href="#a-app">App</a><a href="#a-code">Code</a><a href="#a-study">Study</a><a href="#a-members">Team</a></nav><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch film</a></header>
  <div class="cover shell" id="a-content" tabindex="-1">
  <div class="exhibit">
  <svg aria-hidden="true" viewBox="0 0 738 550" class="orbits"><ellipse cx="369" cy="275" rx="244" ry="155" transform="rotate(-26 369 275)" opacity="0.66"/><ellipse cx="369" cy="275" rx="258" ry="166" transform="rotate(-26 369 275)" opacity="0.6"/><ellipse cx="369" cy="275" rx="272" ry="177" transform="rotate(-26 369 275)" opacity="0.53"/><ellipse cx="369" cy="275" rx="286" ry="188" transform="rotate(-26 369 275)" opacity="0.47"/><ellipse cx="369" cy="275" rx="300" ry="199" transform="rotate(-26 369 275)" opacity="0.4"/><ellipse cx="369" cy="275" rx="314" ry="210" transform="rotate(-26 369 275)" opacity="0.34"/><ellipse cx="369" cy="275" rx="328" ry="221" transform="rotate(-26 369 275)" opacity="0.28"/></svg>
@@ -962,10 +1019,39 @@ html:has(dialog[open]){overflow:hidden}
  <span class="name-pair"><span>Yike Jin</span><span>Zhenchen Zhang</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg>
 </a>
  </div></div>
- <main class="chapters"><div class="table-story shell" id="a-story">
+ <main class="chapters">
+ <section class="story shell" id="a-story" aria-labelledby="story-title">
+  <div class="story-scene">
+   <div class="story-copy">
+    <h2 id="story-title">The next <em>bite.</em></h2>
+    <p class="story-lunch">You’re having lunch with a friend. Chopsticks tap against a bowl. The sound of your own chewing feels overwhelming.</p>
+    <p class="story-pause"><em>You pause,<svg class="story-rest" viewBox="0 0 176 36" aria-hidden="true">
+     <path d="M2 18h6c5.2 0 5.6-7.5 10-7.5s5.8 15 10.4 15C34 25.5 34 2 40 2s6 32 12 32 6.5-27 12-27 6.3 19 11.5 19S82 12 87 12s6 10 11 10 6-7 11-7 6.5 5 11 5 6-3 10-3 7 1 13 1h10" opacity=".64"/>
+     <path d="M161 18h7m6 0h.1" opacity=".35"/>
+    </svg></em> even though you want to keep eating.</p>
+   </div>
+   <img src="assets/lunch.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="An illustration of two friends sharing lunch. One gestures mid-story while the other leans in to listen.">
+  </div>
+  <div class="story-ground">
+   <div class="story-intent">
+    <p>We designed Chewm Buds to support people who find mealtime sounds distressing during recovery from anorexia nervosa&nbsp;(AN) or avoidant/restrictive food intake disorder&nbsp;(<a href="https://www.nimh.nih.gov/health/publications/eating-disorders" target="_blank" rel="noopener noreferrer" title="National Institute of Mental Health · Eating disorders">ARFID</a>).</p>
+    <p class="story-question">Could sound masking and gentle taps help you eat at your own pace while staying in the conversation?</p>
+   </div>
+   <aside class="story-context" id="a-research" aria-labelledby="context-title">
+    <h3 id="context-title">Research context</h3>
+    <p>In 2023, an estimated <strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13717465/#H2-7-YOI260052" target="_blank" rel="noopener noreferrer" title="Bai et al., 2026 · Global prevalence of anorexia nervosa">3.9 million people</a></strong> worldwide lived with anorexia nervosa. It has one of the highest <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12979973/#abstract1" target="_blank" rel="noopener noreferrer" title="Lai et al., 2026 · Mortality in anorexia nervosa">mortality rates</a> among mental illnesses.</p>
+    <p>Our <a href="#a-study">prototype study</a> involved <span>10 healthy volunteers</span>. We did not assess clinical outcomes.</p>
+   </aside>
+  </div>
+ </section>
+ <section class="table-story shell" aria-labelledby="meal-title">
   <figure class="picture wear"><button type="button" class="photo enlarge" aria-label="Enlarge photograph · The open ear hook follows the ear and leaves the ear canal clear"><img loading="lazy" src="assets/wear.webp" alt="The open ear hook follows the ear and leaves the ear canal clear"><span class="zoom"><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span></button></figure>
-  <div><h2>A quieter <em>meal.</em></h2><p>For some people recovering from anorexia, the sound of their own chewing can make it hard to stay at the table. We designed Chewm Buds to soften that sound while leaving the ear canal open for conversation.</p>
-  <p>The ear hook senses jaw movement. Bone conduction delivers a masking sound, and a small motor taps against the skin.</p><a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch the project film</a></div></div><section id="a-hardware" class="hardware section shell">
+  <div><h2 id="meal-title">A quieter <em>meal.</em></h2>
+  <p>Chewm Buds plays a masking sound through bone conduction, leaving the ear canal open so a friend’s voice can still come through.</p>
+  <p>A pause might simply mean someone is listening. The ear hook responds to jaw movement with a gentle tap. The wearer sets the pace and can turn the taps off at any time.</p>
+  <a class="film-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/_Ot-NNSpUZw"><span><svg aria-hidden="true" class="ico play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></svg></span>Watch the project film</a></div>
+ </section>
+ <section id="a-hardware" class="hardware section shell">
  <div class="section-head prototype-head"><h2>Inside the <em>prototype.</em></h2>
  <p>We put the motion sensor, motor and transducer on the ear hook. Wires connect them to the ESP32 and audio boards, so we could tune the circuit without reprinting the shell.</p></div>
  <div class="assembly" aria-label="Explore the wired prototype">
@@ -1201,7 +1287,7 @@ activeExperiment.lastChewClientMs = clientMs;</code></pre>
       </figure></section><section class="study section" id="a-study">
  <div class="study-inner shell"><div><h2>At the <em>table.</em></h2>
  <p>Ten healthy volunteers completed <strong>180 trials</strong>. Each person tried all 18 conditions across two within-subject experiments.</p>
- <p>The ear hook recorded jaw motion during each trial. Afterwards, participants rated their experience on seven-point scales.</p>
+ <p>The ear hook recorded jaw movement. After each trial, volunteers rated statements such as “It felt natural to keep eating” on a seven-point scale. We did not assess clinical outcomes.</p>
  <div class="study-links">
   <a href="#a-masking">Sound masking <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
   <a href="#a-haptics">Haptic feedback <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18h12V6"/></svg></a>
